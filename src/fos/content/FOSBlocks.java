@@ -1,12 +1,13 @@
 package fos.content;
 
 import arc.Core;
+import arc.func.Cons;
 import arc.graphics.Color;
 import arc.graphics.g2d.*;
 import arc.math.Mathf;
 import arc.util.*;
 import dev.jojofr.multicrafter.MultiCrafterBlock;
-import dev.jojofr.multicrafter.type.Recipe;
+import dev.jojofr.multicrafter.type.*;
 import fos.audio.FOSSounds;
 import fos.core.FOSVars;
 import fos.entities.bullet.*;
@@ -303,6 +304,18 @@ public class FOSBlocks {
             );
             requirements(Category.crafting, with(zinc, 150, diamond, 100, silicon, 75, vanadium, 125));
         }};
+
+        class HiddenRecipe extends Recipe {
+            public HiddenRecipe(String name, Cons<IOEntry> input, Cons<IOEntry> output) {
+                super(name, input, output);
+            }
+
+            @Override
+            public boolean isHidden() {
+                return true;
+            }
+        }
+
         capsuleLoader = new MultiCrafterBlock("capsule-loader"){{
             scaledHealth = 160;
             size = 3;
@@ -311,7 +324,7 @@ public class FOSBlocks {
 
             for (Liquid l : Vars.content.liquids().select(li -> !li.hidden && (li.isOnPlanet(FOSPlanets.lumoni) || li.isOnPlanet(FOSPlanets.uxerd)))) {
                 addRecipe(
-                    new Recipe("fill-capsule-" + l.name,
+                    new HiddenRecipe("fill-capsule-" + l.name,
                         in -> in.withItems(zinc, 1)
                             .withLiquids(l, CapsulesController.liquidInCapsule / 4f)
                             .withPower(0.5f),
@@ -331,12 +344,11 @@ public class FOSBlocks {
 
             for (Liquid l : Vars.content.liquids().select(li -> !li.hidden && (li.isOnPlanet(FOSPlanets.lumoni) || li.isOnPlanet(FOSPlanets.uxerd)))) {
                 addRecipe(
-                    new Recipe("empty-capsule-" + l.name,
+                    new HiddenRecipe("empty-capsule-" + l.name,
                         in -> in.withItems(FOSVars.capsulesController.toCapsule(l), 1)
                             .withPower(0.5f),
                         out -> out.withItems(zinc, 1)
                             .withLiquids(l, CapsulesController.liquidInCapsule / 4f)
-
                     ).withCraftTime(4f)
                 );
             }
@@ -2057,9 +2069,11 @@ public class FOSBlocks {
         oreVanadiumDeep = new OreBlock("ore-vanadium-deep"){{
             itemDrop = vanadium;
         }};
+/*
         oreIridium = new UndergroundOreBlock("ore-iridium"){{
             drop = nickel;
         }};
+*/
         oreLuminium = new AnimatedOreBlock("ore-luminium", FOSShaders.los){{
             itemDrop = luminium;
             variants = 3;

@@ -38,9 +38,9 @@ core.with {
         nmpGenerateModInfo {
             set(
                     "displayName": "Fictional Octo System",
-                    "description": "This adventure will take place in the Caldemolt Star System, planet Lumoni.\n" +
-                        "The faction Corru was almost driven to extinction at some point in the past, with only one core still standing. It has just awoken.\n" +
-                        "Survive. Expand. Locate former Corru bases and re-discover their mysteries.\n" +
+                    "description": "This adventure will take place in the Caldemolt Star System, planet Lumoni.\n\n" +
+                        "The faction Corru was almost driven to extinction at some point in the past, with only one core still standing. It has just awoken.\n\n" +
+                        "Survive. Expand. Locate former Corru bases and re-discover their mysteries.\n\n" +
                         "Also, your core still remembers a different faction that assisted in your near demise...",
                     "author": "Team Oct",
                     "subtitle": "See you later!",
