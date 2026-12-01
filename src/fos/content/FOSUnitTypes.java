@@ -100,7 +100,7 @@ public class FOSUnitTypes {
         // PLAYER UNITS
         lord, king;
 
-    public static @EntityDef({Unitc.class, Crawlc.class, Bugc.class}) UnitType
+    public static @EntityDef({Unitc.class, FOSCrawlc.class, Bugc.class}) UnitType
         // CRAWLING BUGS
         bugSmall, bugMedium, terrapod;
 
@@ -1339,7 +1339,7 @@ public class FOSUnitTypes {
         }};
 */
 
-        bugSmall = new BugUnitType("bug-small", BugCrawlUnit.class, false, true){{
+        bugSmall = new BugUnitType("bug-small", BugFOSCrawlUnit.class, false, true){{
             health = 160;
             armor = 8;
             hitSize = 16f;
@@ -1359,7 +1359,7 @@ public class FOSUnitTypes {
             firstRequirements = ItemStack.with(zinc, 5);
         }};
 
-        bugMedium = new BugUnitType("bug-medium", BugCrawlUnit.class, false, true){{
+        bugMedium = new BugUnitType("bug-medium", BugFOSCrawlUnit.class, false, true){{
             health = 480;
             armor = 15;
             hitSize = 18f;
@@ -1380,7 +1380,7 @@ public class FOSUnitTypes {
         }};
 
         // TODO
-        terrapod = new BugUnitType("terrapod", BugCrawlUnit.class, false){{
+        terrapod = new BugUnitType("terrapod", BugFOSCrawlUnit.class, false){{
             health = 14000;
             armor = 12;
             absorption = 0.75f;
