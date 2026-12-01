@@ -190,7 +190,9 @@ public class LumoniTechTree {
             });
 
             // LOGIC BLOCKS
-            node(itemDisplay);
+            node(itemDisplay, () -> {
+                node(lantern);
+            });
 
             // CORE UNIT WEAPON MODULES
             node(upgradeCenter, () -> {

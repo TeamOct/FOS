@@ -34,7 +34,6 @@ public class PowerWire extends PowerNode {
         group = BlockGroup.power;
 
         enableDrawStatus = false;
-        hasShadow = false;
         drawCached = true;
         drawDynamic = false;
     }

@@ -115,7 +115,7 @@ public class FOSBlocks {
     nukeLauncher, bigBoy, cliffDetonator, surfaceDetonator, orbitalAccelerator, archiveBlock,
 
     // LOGIC
-    itemDisplay,
+    itemDisplay, lantern,
 
     // NON-PLAYER STUFF
     soontm, citadelSpawner;
@@ -2410,6 +2410,13 @@ public class FOSBlocks {
             size = 3;
             squareSprite = false;
             requirements(Category.logic, with(zinc, 25, copper, 25, silicon, 50));
+        }};
+        lantern = new LightBlock("lantern"){{
+            health = 40;
+            size = 1;
+            radius = 80f;
+            consumePower(0.05f);
+            requirements(Category.logic, with(silicon, 10, diamond, 10));
         }};
 
         liquidConveyor = new LiquidConveyor("l-c"){{
