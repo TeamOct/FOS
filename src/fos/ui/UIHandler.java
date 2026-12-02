@@ -48,20 +48,8 @@ public class UIHandler {
         modifyEditorUI();
 
         // debug-only insect pathfinder test
-        if (FOSVars.pathfinderDebug) {
-            Events.run(EventType.Trigger.draw, () -> {
-                for (int i = 0; i < FOSVars.deathMapController.deathMap.length; i++) {
-                    if (FOSVars.deathMapController.deathMap[i] == 0) continue;
+        pathfinderDebug();
 
-                    Draw.z(Layer.light);
-                    Draw.alpha(FOSVars.deathMapController.deathMap[i] / 100f);
-
-                    Draw.rect("empty", world.tiles.geti(i).worldx(), world.tiles.geti(i).worldy());
-
-                    Draw.reset();
-                }
-            });
-        }
 
         // dedicated weapon module tab in core DB
         ui.database.shown(UIHandler::modifyCoreDb);
@@ -152,6 +140,23 @@ public class UIHandler {
                 ((Table)teambuttons).add(button);
             }
         });
+    }
+
+    static void pathfinderDebug() {
+        if (FOSVars.pathfinderDebug) {
+            Events.run(EventType.Trigger.draw, () -> {
+                for (int i = 0; i < FOSVars.deathMapController.deathMap.length; i++) {
+                    if (FOSVars.deathMapController.deathMap[i] == 0) continue;
+
+                    Draw.z(Layer.endPixeled);
+
+                    Drawf.text(String.valueOf(FOSVars.deathMapController.deathMap[i]), world.tiles.geti(i).worldx(), world.tiles.geti(i).worldy(),
+                        Color.rgb(FOSVars.deathMapController.deathMap[i]*5, 255-FOSVars.deathMapController.deathMap[i]*5, 0));
+
+                    Draw.reset();
+                }
+            });
+        }
     }
 
     static void modifyCoreDb() {

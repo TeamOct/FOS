@@ -41,12 +41,11 @@ public class DeathMapController implements SaveFileReader.CustomChunk {
                     if (deathMap[tile.array()] < 0) {
                         deathMap[tile.array()] = Short.MAX_VALUE;
                     }
-
-                    shouldSave = true;
                 });
             };
 
             updateQueue.add(r);
+            shouldSave = true;
             Time.run(updateDelay, r);
             Time.run(updateDelay + 1f, () -> updateQueue.remove(r));
         });
@@ -89,6 +88,9 @@ public class DeathMapController implements SaveFileReader.CustomChunk {
         for (int i = 0; i < deathMap.length; i++) {
             deathMap[i] = read.s();
         }
+
+        // prepare for re-write immediately, otherwise will reset after next reload
+        shouldSave = true;
     }
 
     @Override
