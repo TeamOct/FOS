@@ -5,6 +5,11 @@ cache/
 javax.annotation.processing.Processor
 artifacts/
 
+cacheDir
+mindustry-dir.local
+mindustry-server-dir.local
+settings/settings.local.json
+
 ### Local files
 /settings/local.json
 
