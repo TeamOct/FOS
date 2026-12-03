@@ -1,24 +1,31 @@
 package fos.content;
 
-import arc.graphics.Color;
-import arc.math.Rand;
-import arc.math.geom.Mat3D;
+import arc.graphics.*;
+import arc.graphics.g3d.*;
+import arc.graphics.gl.Shader;
+import arc.math.*;
+import arc.math.geom.*;
 import arc.struct.Seq;
-import arc.util.Tmp;
+import arc.util.*;
 import fos.core.FOSVars;
+import fos.graphics.FOSPal;
 import fos.maps.planet.*;
 import fos.type.FOSSectorPreset;
 import mindustry.Vars;
 import mindustry.game.*;
+import mindustry.graphics.Shaders;
 import mindustry.graphics.g3d.*;
 import mindustry.type.*;
+import mindustry.ui.dialogs.PlanetDialog;
 import mindustry.world.meta.Env;
 
 import java.util.Calendar;
 
 import static fos.content.FOSBlocks.*;
 import static mindustry.content.Blocks.*;
+import static mindustry.graphics.g3d.PlanetRenderer.*;
 import static mindustry.type.Weather.WeatherEntry;
+import static mindustry.ui.dialogs.PlanetDialog.debugSelect;
 
 public class FOSPlanets {
     public static Planet
@@ -26,7 +33,12 @@ public class FOSPlanets {
         /* planets */ lumoni,
         /* asteroids */ uxerd;
 
+        /** Custom renderer options for Lumoni */
+        public static PlanetRenderer.PlanetInterfaceRenderer lumoniRender;
+
     public static void load() {
+        lumoniRender = new RenderOptions();
+
         caldemolt = new Planet("caldemolt", null, 5f){{
             bloom = true;
             hasAtmosphere = false;
@@ -184,6 +196,92 @@ public class FOSPlanets {
                     s.rulesOverride.get(rules);
                 }
             }
+
+            @Override
+            public void renderSectors(VertexBatch3D batch, Camera3D cam, PlanetParams params) {
+                Mat3D mat = Reflect.get(Planet.class, "mat");
+
+                //apply transformed position
+                batch.proj().mul(getTransform(mat));
+
+                lumoniRender.renderSectors(this);
+
+                //render sector grid
+                float scaledOutlineRad = outlineRad * radius;
+                Mesh mesh = gridMesh;
+                Shader shader = Shaders.planetGrid;
+                Vec3 tile = intersect(cam.getMouseRay(), scaledOutlineRad);
+                Shaders.planetGrid.mouse.lerp(tile == null ? Vec3.Zero : tile.sub(position).rotate(Vec3.Y, getRotation()), 0.2f);
+
+                shader.bind();
+                shader.setUniformMatrix4("u_proj", cam.combined.val);
+                shader.setUniformMatrix4("u_trans", getTransform(mat).val);
+                shader.apply();
+                mesh.render(shader, Gl.lines);
+            }
         };
+    }
+
+    static class RenderOptions implements PlanetRenderer.PlanetInterfaceRenderer {
+        public Color playerColor = FOSPal.hacked;
+        public Color enemyColor = Team.sharded.color;
+
+        @Override
+        public void renderSectors(Planet planet) {
+            var pd = Vars.ui.planet;
+
+            if(pd.state.uiAlpha > 0.01f){
+                for(Sector sec : planet.sectors){
+                    if(sec == pd.selected) continue;
+
+                    if(Reflect.<Boolean>invoke(PlanetDialog.class, pd, "canSelect", new Object[]{sec}, Sector.class) || sec.unlocked() || debugSelect){
+
+                        Color color =
+                            sec.hasBase() ? Tmp.c2.set(playerColor).lerp(enemyColor, sec.hasEnemyBase() ? 0.5f : 0f) :
+                                sec.preset != null && sec.preset.requireUnlock ?
+                                    sec.preset.unlocked() ? Tmp.c2.set(Team.derelict.color).lerp(Color.white, Mathf.absin(Time.time, 10f, 1f)) :
+                                        Color.gray :
+                                    sec.hasEnemyBase() ? enemyColor :
+                                        null;
+
+                        if(color != null){
+                            var destColor = Tmp.c1.set(color).mul(0.8f).a(pd.state.uiAlpha);
+                            if(!sec.isCaptured() && sec.preset != null && sec.preset.showHidden){
+                                pd.planets.drawSpecialSelection(sec, destColor, 0.026f, -0.001f);
+                            }else{
+                                pd.planets.drawSelection(sec, destColor, 0.026f, -0.001f);
+                            }
+                        }
+                    }else{
+                        pd.planets.fill(sec, Tmp.c1.set(shadowColor).mul(1, 1, 1, pd.state.uiAlpha), -0.001f);
+                    }
+                }
+            }
+
+            Sector current = Vars.state.getSector() != null && Vars.state.getSector().isBeingPlayed() && Vars.state.getSector().planet == pd.state.planet ? Vars.state.getSector() : null;
+
+            if(current != null){
+                pd.planets.fill(current, hoverColor.write(Tmp.c1).mulA(pd.state.uiAlpha), -0.001f);
+            }
+
+            //draw hover border
+            if(pd.hovered != null){
+                pd.planets.fill(pd.hovered, hoverColor.write(Tmp.c1).mulA(pd.state.uiAlpha), -0.003f);
+                pd.planets.drawBorders(pd.hovered, borderColor, pd.state.uiAlpha);
+            }
+
+            //draw selected borders
+            if(pd.selected != null){
+                pd.planets.drawSelection(pd.selected, pd.state.uiAlpha);
+                pd.planets.drawBorders(pd.selected, borderColor, pd.state.uiAlpha);
+            }
+
+            pd.planets.batch.flush(Gl.triangles);
+        }
+
+        @Override
+        public void renderProjections(Planet planet) {
+            Vars.ui.planet.renderProjections(planet);
+        }
     }
 }
