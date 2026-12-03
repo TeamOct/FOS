@@ -1,25 +1,31 @@
 package fos.content;
 
-import arc.graphics.Color;
-import arc.math.Rand;
-import arc.math.geom.Mat3D;
+import arc.graphics.*;
+import arc.graphics.g3d.*;
+import arc.graphics.gl.Shader;
+import arc.math.*;
+import arc.math.geom.*;
 import arc.struct.Seq;
-import arc.util.Tmp;
+import arc.util.*;
 import fos.core.FOSVars;
+import fos.graphics.FOSPal;
 import fos.maps.planet.*;
-import mindustry.content.Items;
-import mindustry.game.Team;
+import fos.type.FOSSectorPreset;
+import mindustry.Vars;
+import mindustry.game.*;
+import mindustry.graphics.Shaders;
 import mindustry.graphics.g3d.*;
 import mindustry.type.*;
+import mindustry.ui.dialogs.PlanetDialog;
 import mindustry.world.meta.Env;
 
 import java.util.Calendar;
 
 import static fos.content.FOSBlocks.*;
-import static fos.content.FOSItems.*;
 import static mindustry.content.Blocks.*;
-import static mindustry.content.Planets.*;
+import static mindustry.graphics.g3d.PlanetRenderer.*;
 import static mindustry.type.Weather.WeatherEntry;
+import static mindustry.ui.dialogs.PlanetDialog.debugSelect;
 
 public class FOSPlanets {
     public static Planet
@@ -27,7 +33,12 @@ public class FOSPlanets {
         /* planets */ lumoni,
         /* asteroids */ uxerd;
 
+        /** Custom renderer options for Lumoni */
+        public static PlanetRenderer.PlanetInterfaceRenderer lumoniRender;
+
     public static void load() {
+        lumoniRender = new RenderOptions();
+
         caldemolt = new Planet("caldemolt", null, 5f){{
             bloom = true;
             hasAtmosphere = false;
@@ -37,7 +48,7 @@ public class FOSPlanets {
             iconColor = Color.valueOf("f7c265");
             solarSystem = this;
 
-            boolean nya = FOSVars.debug || FOSVars.date.get(Calendar.MONTH) == Calendar.APRIL && FOSVars.date.get(Calendar.DAY_OF_MONTH) == 1;
+            boolean nya = FOSVars.caldemoltDebug || FOSVars.date.get(Calendar.MONTH) == Calendar.APRIL && FOSVars.date.get(Calendar.DAY_OF_MONTH) == 1;
             accessible = nya;
             alwaysUnlocked = nya;
             if (nya) {
@@ -67,7 +78,7 @@ public class FOSPlanets {
             clearSectorOnLose = true;
             accessible = true;
             //alwaysUnlocked = true;
-            itemWhitelist = uxerdItems;
+            //itemWhitelist = uxerdItems;
             generator = new UxerdAsteroidGenerator(){{
                 seed = 8;
                 defaultFloor = ice;
@@ -136,46 +147,141 @@ public class FOSPlanets {
             };
         }};
 
-        lumoni = new Planet("lumoni", caldemolt, 0.9f, 2){{
-            defaultCore = coreFortress;
-            hasAtmosphere = true;
-            bloom = false;
-            atmosphereColor = Color.valueOf("288a5d27");
-            iconColor = annite.mapColor;
-            meshLoader = () -> new HexMesh(this, 5);
-            startSector = 89;
-            generator = new LumoniPlanetGenerator(){{
-                defaultLoadout = FOSSchematics.lumoniLoadout;
-            }};
-            defaultEnv = Env.terrestrial | Env.oxygen | Env.groundWater;
-            minZoom = 0.8f;
-            camRadius += 0.4f;
-            orbitSpacing = 6f;
-            allowLaunchLoadout = true;
-            accessible = true;
-            alwaysUnlocked = true;
-            //TODO you'll see why I did this :)
-            launchCandidates.add(uxerd);
-            solarSystem = caldemolt;
-            itemWhitelist = lumoniItems;
-            cloudMeshLoader = () -> new HexSkyMesh(this, 7, 1.1f, 0.15f, 5, Color.valueOf("b0dcb76d"), 2, 0.5f, 1f, 0.38f);
-            ruleSetter = r -> {
-                r.loadout = ItemStack.list();
-                r.fog = true;
-                r.defaultTeam = FOSTeams.corru;
-                r.waveTeam = r.attackMode ? Team.sharded : FOSTeams.bessin;
-                r.enemyCoreBuildRadius = 300;
-                r.coreCapture = false;
-                WeatherEntry weather = new WeatherEntry(FOSWeathers.wind);
-                weather.always = true; //always windy
-                r.weather.add(weather);
-                r.bannedBlocks.addAll(conveyor, junction, router, duo, mechanicalDrill, copperWall, copperWallLarge);
-                r.hideBannedBlocks = true;
-            };
-        }};
+        lumoni = new Planet("lumoni", caldemolt, 0.9f, 2){
+            {
+                defaultCore = coreFortress;
+                hasAtmosphere = true;
+                bloom = false;
+                atmosphereColor = Color.valueOf("288a5d27");
+                iconColor = annite.mapColor;
+                meshLoader = () -> new HexMesh(this, 5);
+                startSector = 89;
+                generator = new LumoniPlanetGenerator(){{
+                    defaultLoadout = FOSSchematics.lumoniLoadout;
+                }};
+                defaultEnv = Env.terrestrial | Env.oxygen | Env.groundWater;
+                minZoom = 0.8f;
+                camRadius += 0.4f;
+                orbitSpacing = 6f;
+                allowLaunchLoadout = true;
+                accessible = true;
+                alwaysUnlocked = true;
+                //TODO you'll see why I did this :)
+                launchCandidates.add(uxerd);
+                solarSystem = caldemolt;
+                cloudMeshLoader = () -> new HexSkyMesh(this, 7, 1.1f, 0.15f, 5, Color.valueOf("b0dcb76d"), 2, 0.5f, 1f, 0.38f);
+                ruleSetter = r -> {
+                    r.loadout = ItemStack.list();
 
-        //hide modded items from vanilla planets
-        serpulo.hiddenItems.addAll(uxerdItems).addAll(lumoniItems).removeAll(Items.serpuloItems);
-        erekir.hiddenItems.addAll(uxerdItems).addAll(lumoniItems).removeAll(Items.erekirItems);
+                    r.defaultTeam = FOSTeams.corru;
+                    r.waveTeam = r.attackMode ? Team.sharded : FOSTeams.bessin;
+                    r.enemyCoreBuildRadius = 300;
+                    WeatherEntry weather = new WeatherEntry(FOSWeathers.wind);
+                    weather.always = true; //always windy
+                    r.weather.add(weather);
+                    r.bannedBlocks.addAll(conveyor, junction, router, duo, mechanicalDrill, copperWall, copperWallLarge);
+                    r.hideBannedBlocks = true;
+                };
+
+                allowCampaignRules = true;
+                uxerd.statParent = this;
+            }
+
+            @Override
+            public void applyRules(Rules rules, boolean customGame) {
+                super.applyRules(rules, customGame);
+
+                if (Vars.state.getSector() != null && !Vars.state.getSector().isCaptured() &&
+                    Vars.state.getSector().preset instanceof FOSSectorPreset s && s.rulesOverride != null) {
+                    s.rulesOverride.get(rules);
+                }
+            }
+
+            @Override
+            public void renderSectors(VertexBatch3D batch, Camera3D cam, PlanetParams params) {
+                Mat3D mat = Reflect.get(Planet.class, "mat");
+
+                //apply transformed position
+                batch.proj().mul(getTransform(mat));
+
+                lumoniRender.renderSectors(this);
+
+                //render sector grid
+                float scaledOutlineRad = outlineRad * radius;
+                Mesh mesh = gridMesh;
+                Shader shader = Shaders.planetGrid;
+                Vec3 tile = intersect(cam.getMouseRay(), scaledOutlineRad);
+                Shaders.planetGrid.mouse.lerp(tile == null ? Vec3.Zero : tile.sub(position).rotate(Vec3.Y, getRotation()), 0.2f);
+
+                shader.bind();
+                shader.setUniformMatrix4("u_proj", cam.combined.val);
+                shader.setUniformMatrix4("u_trans", getTransform(mat).val);
+                shader.apply();
+                mesh.render(shader, Gl.lines);
+            }
+        };
+    }
+
+    static class RenderOptions implements PlanetRenderer.PlanetInterfaceRenderer {
+        public Color playerColor = FOSPal.hacked;
+        public Color enemyColor = Team.sharded.color;
+
+        @Override
+        public void renderSectors(Planet planet) {
+            var pd = Vars.ui.planet;
+
+            if(pd.state.uiAlpha > 0.01f){
+                for(Sector sec : planet.sectors){
+                    if(sec == pd.selected) continue;
+
+                    if(Reflect.<Boolean>invoke(PlanetDialog.class, pd, "canSelect", new Object[]{sec}, Sector.class) || sec.unlocked() || debugSelect){
+
+                        Color color =
+                            sec.hasBase() ? Tmp.c2.set(playerColor).lerp(enemyColor, sec.hasEnemyBase() ? 0.5f : 0f) :
+                                sec.preset != null && sec.preset.requireUnlock ?
+                                    sec.preset.unlocked() ? Tmp.c2.set(Team.derelict.color).lerp(Color.white, Mathf.absin(Time.time, 10f, 1f)) :
+                                        Color.gray :
+                                    sec.hasEnemyBase() ? enemyColor :
+                                        null;
+
+                        if(color != null){
+                            var destColor = Tmp.c1.set(color).mul(0.8f).a(pd.state.uiAlpha);
+                            if(!sec.isCaptured() && sec.preset != null && sec.preset.showHidden){
+                                pd.planets.drawSpecialSelection(sec, destColor, 0.026f, -0.001f);
+                            }else{
+                                pd.planets.drawSelection(sec, destColor, 0.026f, -0.001f);
+                            }
+                        }
+                    }else{
+                        pd.planets.fill(sec, Tmp.c1.set(shadowColor).mul(1, 1, 1, pd.state.uiAlpha), -0.001f);
+                    }
+                }
+            }
+
+            Sector current = Vars.state.getSector() != null && Vars.state.getSector().isBeingPlayed() && Vars.state.getSector().planet == pd.state.planet ? Vars.state.getSector() : null;
+
+            if(current != null){
+                pd.planets.fill(current, hoverColor.write(Tmp.c1).mulA(pd.state.uiAlpha), -0.001f);
+            }
+
+            //draw hover border
+            if(pd.hovered != null){
+                pd.planets.fill(pd.hovered, hoverColor.write(Tmp.c1).mulA(pd.state.uiAlpha), -0.003f);
+                pd.planets.drawBorders(pd.hovered, borderColor, pd.state.uiAlpha);
+            }
+
+            //draw selected borders
+            if(pd.selected != null){
+                pd.planets.drawSelection(pd.selected, pd.state.uiAlpha);
+                pd.planets.drawBorders(pd.selected, borderColor, pd.state.uiAlpha);
+            }
+
+            pd.planets.batch.flush(Gl.triangles);
+        }
+
+        @Override
+        public void renderProjections(Planet planet) {
+            Vars.ui.planet.renderProjections(planet);
+        }
     }
 }

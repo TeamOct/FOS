@@ -19,7 +19,7 @@ import mindustry.type.Weapon;
 import mindustry.type.weapons.*;
 
 import static fos.content.FOSItems.*;
-import static mindustry.content.Items.silicon;
+import static mindustry.content.Items.*;
 import static mindustry.type.ItemStack.*;
 
 //why the heck I added FOS to class's name if weapon modules are unique to this mod anyway
@@ -65,20 +65,25 @@ public class FOSWeaponModules {
                         lifetime = 40f;
                         shootEffect = Fx.shootSmallSmoke;
                         trailLength = 6;
+
                         fragOnHit = false;
                         fragBullets = 2;
                         fragVelocityMin = 1f;
-                        fragBullet = new PlayerSmartBulletType(7f, 60){{
+                        fragBullet = new PlayerBasicBulletType(7f, 60){{
                             width = 4f; height = 5f;
                             lifetime = 20f;
-                            trailLength = 15;
-                            hitEffect = Fx.hitBulletSmall;
+                            homingPower = 0.4f;
+                            homingRange = 140f;
                             collidesTiles = true;
+
+                            trailLength = 15;
+                            trailWidth = 1f;
+                            hitEffect = Fx.hitBulletSmall;
                         }};
                     }};
                 }}
             );
-            reqs = with(zinc, 75, silver, 75);
+            reqs = with(zinc, 75, copper, 75);
             researchCost = empty;
         }};
         standard3 = new WeaponSet("standard3", new Weapon("fos-standard-weapon3"){{
@@ -97,7 +102,7 @@ public class FOSWeaponModules {
 
             cooldownTime = 90f;
             ejectEffect = Fx.casing3;
-            shootSound = Sounds.splash;
+            shootSound = Sounds.shootSpectre;
 
             bullet = new PlayerBasicBulletType(7f, 60){{
                 width = 7f; height = 9f;
@@ -121,7 +126,7 @@ public class FOSWeaponModules {
                     reload = recoilTime = 45f;
                     shootY = 0.5f;
 
-                    shootSound = Sounds.shootBig;
+                    shootSound = Sounds.shootDiffuse;
                     ejectEffect = Fx.casing2;
 
                     bullet = new PlayerBasicBulletType(){{
@@ -179,7 +184,7 @@ public class FOSWeaponModules {
                     reload = recoilTime = 45f;
                     shootY = 0.5f;
 
-                    shootSound = Sounds.shootBig;
+                    shootSound = Sounds.shootDiffuse;
                     ejectEffect = Fx.casing2;
 
                     bullet = new PlayerBasicBulletType(){{
@@ -224,7 +229,7 @@ public class FOSWeaponModules {
                     }};
                 }}
             );
-            reqs = with(zinc, 60, silver, 90);
+            reqs = with(zinc, 60, copper, 90);
         }};
         shotgun3 = new WeaponSet("shotgun3", new Weapon("fos-shotgun-mount3"){{
             x = y = 0;
@@ -236,7 +241,7 @@ public class FOSWeaponModules {
                 spread = 1.2f;
             }};
             reload = recoilTime = 40f;
-            shootSound = Sounds.cannon;
+            shootSound = Sounds.shootSpectre;
             ejectEffect = Fx.casing3;
             shootY = 1.5f;
             bullet = new PlayerBasicBulletType(){{
@@ -253,9 +258,10 @@ public class FOSWeaponModules {
                     splashDamageRadius = 16;
                     killShooter = false;
                     knockback = 4f;
+                    despawnSound = Sounds.explosionDull;
                 }};
             }};
-        }}).reqs(with(zinc, 200, silver, 50, silicon, 200, vanadium, 100));
+        }}).reqs(with(zinc, 200, copper, 50, silicon, 200, vanadium, 100));
         //TODO: placeholder
         //shotgun4 = new WeaponSet("shotgun4", new Weapon()).reqs(with(lead, 1));
 
@@ -286,7 +292,7 @@ public class FOSWeaponModules {
                 backColor = Pal.heal;
                 frontColor = Color.white;
                 shootEffect = Fx.shootHeal;
-                shootSound = Sounds.lasershoot;
+                shootSound = Sounds.shootLaser;
 
                 damage = 0;
                 collidesTeam = true;
@@ -294,7 +300,7 @@ public class FOSWeaponModules {
                 collidesGround = true;
                 healPercent = 5;
             }};
-        }}).reqs(with(zinc, 50, silver, 100));
+        }}).reqs(with(zinc, 50, copper, 100));
         support3 = new WeaponSet("support3"){{
             abilities.add(
                 new EnergyFieldAbility(0f, 40f, 64f){{
@@ -308,7 +314,7 @@ public class FOSWeaponModules {
                     damageEffect = Fx.chainLightning;
                 }}
             );
-            reqs = with(zinc, 75, silver, 150, vanadium, 150);
+            reqs = with(zinc, 75, copper, 150, vanadium, 150);
         }};
 
         // BOSS WEAPONS
@@ -318,20 +324,23 @@ public class FOSWeaponModules {
                     x = 0; y = 0;
                     mirror = false;
                     beamWidth = 0.4f;
-                    repairSpeed = 0.2f;
+                    repairSpeed = 0.6f;
                     bullet = new BulletType(){{
                         maxRange = 40f;
                     }};
                 }}
             );
+
             customIcon = true;
+            outline = false;
+
             Events.on(EventType.ContentInitEvent.class, e -> {
                 abilities.add(
                     new UnitResistanceAbility(FOSUnitTypes.legionnaireReplica, 0.05f),
-                    new UnitSpawnAbility(FOSUnitTypes.legionnaireReplica, 600, 16, 0)
+                    new UnitSpawnAbility(FOSUnitTypes.legionnaireReplica, 600, -16, 0)
                 );
             });
-        }}.reqs(with(zinc, 200, silver, 125, silicon, 150)).produceTime(60 * 20);
+        }}.reqs(with(zinc, 200, copper, 125, silicon, 150)).produceTime(60 * 20);
         citadelStickyLauncher = new WeaponSet("citadel-stickybomb-launcher"){
             {
                 description = Core.bundle.getOrNull(getContentType() + "." + this.name + ".description" + (Vars.mobile ? "-mobile" : ""));

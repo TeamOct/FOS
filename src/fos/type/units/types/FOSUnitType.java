@@ -8,7 +8,7 @@ import arc.math.Mathf;
 import arc.math.geom.Rect;
 import arc.struct.Seq;
 import arc.util.Log;
-import fos.gen.EntityRegistry;
+import fos.gen.*;
 import fos.world.draw.FOSStats;
 import mindustry.gen.*;
 import mindustry.graphics.MultiPacker;
@@ -78,7 +78,7 @@ public class FOSUnitType extends UnitType {
 
             //generate tank animation
             if (sample instanceof Tankc) {
-                Pixmap pix = Core.atlas.getPixmap(treadRegion).crop();
+                Pixmap pix = Core.atlas.getPixmap(treadRegion).pixmap;
 
                 for(int r = 0; r < treadRects.length; r++){
                     Rect treadRect = treadRects[r];
@@ -130,7 +130,7 @@ public class FOSUnitType extends UnitType {
             boolean anyUnder = false;
 
             //draw each extra segment on top before it is saved as outline
-            if (sample instanceof Crawlc) {
+            if (sample instanceof FOSCrawlc) {
                 for (int i = 0; i < segments; i++) {
                     packer.add(PageType.main, name + "-segment-outline" + i, outline.get( Core.atlas.getPixmap(segmentRegions[i]).crop() ));
 

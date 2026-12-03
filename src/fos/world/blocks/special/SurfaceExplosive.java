@@ -5,17 +5,19 @@ import arc.graphics.Color;
 import arc.graphics.g2d.Draw;
 import arc.math.Mathf;
 import arc.math.geom.*;
-import arc.struct.Seq;
+import arc.struct.*;
 import arc.util.*;
 import fos.content.FOSBlocks;
 import mindustry.Vars;
-import mindustry.content.Fx;
+import mindustry.content.*;
 import mindustry.entities.*;
+import mindustry.entities.bullet.*;
 import mindustry.game.Team;
 import mindustry.gen.*;
 import mindustry.graphics.*;
 import mindustry.ui.Fonts;
 import mindustry.world.*;
+import mindustry.world.meta.*;
 
 import static fos.content.FOSBlocks.*;
 import static mindustry.Vars.*;
@@ -26,15 +28,28 @@ public class SurfaceExplosive extends Block {
     public Effect explosionEffect = Fx.scatheExplosion;
     public Effect smokeEffect = Fx.titanSmoke;
     public Color explosionColor = Pal.redSpark;
-    public Sound explosionSound = Sounds.explosionbig;
+    public Sound explosionSound = Sounds.blockExplodeExplosive;
     public float explosionShake = 10f;
     public float damage = 2000f;
+
+    public BulletType bullet = new ExplosionBulletType(damage, range * tilesize){{
+        ammoMultiplier = 1f;
+        displayAmmoMultiplier = false;
+        status = StatusEffects.blasted;
+    }};
     public Seq<Block> bannedFloors = Seq.with(arkyicStone, arkyciteFloor, tokiciteFloor, murmur, deepwater);
 
     public SurfaceExplosive(String name) {
         super(name);
         solid = true;
         update = true;
+        rebuildable = false;
+    }
+
+    @Override
+    public void setStats() {
+        super.setStats();
+        stats.add(Stat.ammo, StatValues.ammo(ObjectMap.of(this, bullet)));
     }
 
     @Override
@@ -185,7 +200,7 @@ public class SurfaceExplosive extends Block {
             explosionEffect.at(x, y, explosionColor);
             smokeEffect.at(x, y, explosionColor);
             renderer.shake(explosionShake, 60f);
-            Damage.damage(x, y, range * tilesize * 2, damage); // damage nearby units
+            bullet.create(this, Team.derelict, x, y, 0f);
             tile.remove();
         }
     }

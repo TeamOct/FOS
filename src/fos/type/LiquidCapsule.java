@@ -1,5 +1,6 @@
 package fos.type;
 
+import arc.Core;
 import arc.graphics.*;
 import arc.util.Tmp;
 import fos.core.FOSVars;
@@ -21,6 +22,7 @@ public class LiquidCapsule extends Item {
     public LiquidCapsule(String name, Liquid liquid) {
         super(name, liquid.color);
         this.liquid = liquid;
+        localizedName = Core.bundle.format("item.fos-fluid-capsule.name", liquid.localizedName);
 
         explosiveness = liquid.explosiveness * 0.8f;
         flammability = liquid.flammability * 0.7f;
@@ -39,7 +41,7 @@ public class LiquidCapsule extends Item {
 
         bottom.each((x, y) -> {
             int c = bottom.get(x, y);
-            Tmp.c4.set(Color.ri(c), Color.gi(c), Color.bi(c), Color.ai(c)).mul(liquid.color);
+            Tmp.c4.set(Color.ri(c), Color.gi(c), Color.bi(c), Color.ai(c)).mul(liquid.color).mulA(liquid.gas ? 0.6f : 1f);
             bottom.set(x, y, Tmp.c4);
         });
 
