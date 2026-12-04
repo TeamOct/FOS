@@ -1,7 +1,8 @@
 package fos.ai;
 
 import arc.util.*;
-import fos.content.FOSUnitTypes;
+import fos.content.*;
+import fos.gen.LegsLumoniPlayerUnit;
 import mindustry.entities.Units;
 import mindustry.entities.units.AIController;
 import mindustry.gen.*;
@@ -38,8 +39,9 @@ public class ProtectorAI extends AIController {
 
     @Override
     public void updateTargeting() {
-        if (protectTarget == null || protectTarget.dead() || !protectTarget.isValid()) {
-            protectTarget = Units.closest(unit.team, unit.x, unit.y, u -> u.isPlayer() || u.type == toProtect);
+        if (protectTarget == null || protectTarget.dead() || !protectTarget.isValid() || !playerValid(protectTarget)) {
+            protectTarget = Units.closest(unit.team, unit.x, unit.y,
+                u -> playerValid(u) || u.type == toProtect);
         }
 
         // couldn't find a new ally to protect? commit seppuku
@@ -61,5 +63,9 @@ public class ProtectorAI extends AIController {
                 wm.shoot = unit.isShooting();
             }
         }
+    }
+
+    boolean playerValid(Unit u) {
+        return u.isPlayer() && u instanceof LegsLumoniPlayerUnit llp && llp.weaponSet != null && llp.weaponSet.equals(FOSWeaponModules.legionFabricator);
     }
 }
