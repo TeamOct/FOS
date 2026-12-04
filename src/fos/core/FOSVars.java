@@ -6,6 +6,8 @@ import fos.ai.FOSPathfinder;
 import fos.content.FOSSectors;
 import fos.files.InternalFileTree;
 import fos.graphics.FOSOreRenderer;
+import fos.graphics.chainrenderer.ChainRenderer;
+import fos.misc.bus.Bus;
 import fos.mod.*;
 import fos.ui.FOSHints;
 import fos.ui.menus.FOSMenuRenderer;
@@ -48,6 +50,12 @@ public class FOSVars {
 
     /** Ore cache renderer **/
     public static FOSOreRenderer oreRenderer;
+
+    /** Modular renderer **/
+    public static ChainRenderer chainRenderer;
+
+    /** Mod level event bus **/
+    public static Bus eventBus = new Bus();
 
     /** Mod reference **/
     public static Mods.LoadedMod mod;

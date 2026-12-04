@@ -54,6 +54,12 @@ core.with {
 
         nmpBuild.from project.file("mod.json")
         nmpBuild.from project.file("icon.png")
+
+        nmpGenerateLombokConfig { task ->
+            task.lombok(
+                    "lombok.accessors.fluent": "true"
+            )
+        }
     }
 
     nmp.setting {
@@ -64,6 +70,7 @@ core.with {
         mindustryVersion.set prop("mindustryVersion") as String
 
         generateModInfo.set true
+        useLombok.set true
     }
 
     nmp.configuration {

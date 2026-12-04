@@ -6,6 +6,7 @@ import arc.backend.sdl.SdlApplication;
 import arc.backend.sdl.jni.SDL;
 import arc.graphics.*;
 import arc.graphics.g2d.ScreenQuad;
+import arc.graphics.gl.FrameBuffer;
 import arc.graphics.gl.Shader;
 import arc.input.*;
 import arc.math.Mathf;
@@ -16,6 +17,7 @@ import fos.content.*;
 import fos.gen.*;
 import fos.graphics.*;
 import fos.graphics.cachelayers.FOSCacheLayers;
+import fos.graphics.chainrenderer.ChainRenderer;
 import fos.mod.*;
 import fos.net.FOSCall;
 import fos.ui.*;
@@ -23,6 +25,7 @@ import fos.ui.menus.FOSMenus;
 import mindustry.ctype.UnlockableContent;
 import mindustry.game.EventType;
 import mindustry.gen.*;
+import mindustry.graphics.Shaders;
 import mindustry.mod.Mod;
 import mindustry.ui.Styles;
 import mindustry.ui.dialogs.*;
@@ -64,6 +67,16 @@ public class FOSMod extends Mod {
 
     @Override
     public void loadContent() {
+        FOSVars.chainRenderer = ChainRenderer.builder()
+                .next(step -> {
+                    step.draw(ctx -> {
+                        var buffer = ctx.use(() -> new FrameBuffer(graphics.getWidth(), graphics.getHeight()));
+                        FOSVars.eventBus.fire();
+                        buffer.blit(Shaders.screenspace);
+                    });
+                })
+                .build();
+
         EntityRegistry.register();
 
         Log.debug("[FOS] loading content");
