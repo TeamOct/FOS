@@ -29,7 +29,7 @@ import static mindustry.Vars.*;
 public class UpgradeCenter extends Block {
     /** Called when player upgrades their weapon
      * @param player player that upgraded weapon
-     * @param tile UpgradeBuildCenter tile
+     * @param tile UpgradeCenterBuild tile
      * */
     public static void upgrade(Player player, Tile tile) {
         // check received packet integrity (other validation server-side)
@@ -110,7 +110,10 @@ public class UpgradeCenter extends Block {
             }
         ));
 
-        addBar("progress", (UpgradeCenterBuild e) -> new Bar("bar.progress", Pal.ammo, e::fraction));
+        addBar("progress", (UpgradeCenterBuild e) -> new Bar(
+            () -> Core.bundle.format("bar.progress", Strings.autoFixed(e.fraction() * 100f, 0)),
+            () -> Pal.ammo,
+            e::fraction));
     }
 
     @SuppressWarnings("unused")

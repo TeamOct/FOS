@@ -363,7 +363,7 @@ public class FOSUnitTypes {
                                 //layer = Layer.groundUnit - 0.01f;
                                 growProgress = p -> {
                                     var unit = Groups.unit.find(u -> u.type.name.equals("fos-citadel"));
-                                    return unit == null || unit.health / unit.maxHealth > 0.5 ? 0 : 1;
+                                    return unit == null || unit.health / unit.maxHealth >= 0.5 ? 0 : 1;
                                 };
                             }}
                         );
