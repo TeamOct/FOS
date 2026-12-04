@@ -263,8 +263,6 @@ public class FOSUnitTypes {
                 abilities.add(new UnitSpawnAbility(legionnaire, 600, x, y));
                 angle += Mathf.PI2 / units;
             }
-
-            //aiController = GroundBossAI::new;
         }};
         citadel = new BossUnitType("citadel", DamageAbsorbMechUnit.class){
             {
@@ -311,16 +309,20 @@ public class FOSUnitTypes {
                         bullet = new StickyBulletType(4f, 20f, 180){{
                             lifetime = 60f;
                             width = height = 16f;
+
                             trailWidth = 3f;
                             trailLength = 12;
                             trailColor = Pal.plastaniumBack;
+
                             backColor = Pal.plastaniumBack;
                             frontColor = Pal.plastaniumFront;
                             ejectEffect = Fx.smokeCloud;
                             hitSound = FOSSounds.sticky;
                             despawnEffect = Fx.explosion;
-                            splashDamage = 60f;
-                            splashDamageRadius = 16f;
+                            despawnShake = 3f;
+
+                            splashDamage = 120f;
+                            splashDamageRadius = 28f;
                             collidesGround = collidesAir = true;
                             collidesTiles = true;
                         }};
@@ -350,7 +352,7 @@ public class FOSUnitTypes {
                             incendAmount = 1;
 
                             chargeEffect = new Effect(40f, 100f, e -> {
-                                color(Pal.lightFlame);
+                                color(Pal.lightPyraFlame);
                                 stroke(e.fin() * 2f);
                                 Lines.circle(e.x, e.y, e.fout() * 50f);
                             }).followParent(true).rotWithParent(true);

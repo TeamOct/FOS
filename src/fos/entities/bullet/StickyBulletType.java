@@ -10,7 +10,7 @@ import mindustry.graphics.Layer;
 public class StickyBulletType extends BasicBulletType {
     /** An interval between the contact with an enemy and the explosion. */
     public int explosionDelay;
-    /** If true, ignores explosion delay and only blows up after double tapping. */
+    /** If true, does not use the timer and only blows up after remote activation. */
     public boolean persistent = false;
     /** Persistent sticky bomb limit. */
     public int bulletCap = 10;

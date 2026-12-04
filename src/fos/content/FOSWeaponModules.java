@@ -341,38 +341,40 @@ public class FOSWeaponModules {
                 );
             });
         }}.reqs(with(zinc, 200, copper, 125, silicon, 150)).produceTime(60 * 20);
-        citadelStickyLauncher = new WeaponSet("citadel-stickybomb-launcher"){
-            {
-                description = Core.bundle.getOrNull(getContentType() + "." + this.name + ".description" + (Vars.mobile ? "-mobile" : ""));
+        citadelStickyLauncher = new WeaponSet("citadel-stickybomb-launcher"){{
+            description = Core.bundle.getOrNull(getContentType() + "." + this.name + ".description" + (Vars.mobile ? "-mobile" : ""));
+            outline = false;
 
-                weapons.add(
-                    new Weapon("fos-citadel-stickybomb-launcher"){{
-                        x = 0; y = -2;
-                        mirror = false;
-                        rotate = false;
-                        recoil = 2f;
-                        reload = 60f;
-                        inaccuracy = 6f;
-                        shootSound = FOSSounds.sticky;
-                        bullet = new StickyBulletType(4f, 20f){{
-                            lifetime = 40f;
-                            width = height = 16f;
-                            velocityRnd = 0.2f;
+            weapons.add(
+                new Weapon("fos-citadel-stickybomb-launcher"){{
+                    x = 0; y = -2;
+                    mirror = false;
+                    rotate = false;
+                    recoil = 2f;
+                    reload = 60f;
+                    inaccuracy = 6f;
+                    shootSound = FOSSounds.sticky;
+                    bullet = new StickyBulletType(4f, 20f){{
+                        lifetime = 40f;
+                        width = height = 16f;
+                        velocityRnd = 0.2f;
 
-                            trailWidth = 3f;
-                            trailLength = 12;
-                            trailColor = Pal.plastaniumBack;
-                            backColor = Pal.plastaniumBack;
-                            frontColor = Pal.plastaniumFront;
-                            ejectEffect = Fx.smokeCloud;
+                        trailWidth = 3f;
+                        trailLength = 12;
+                        trailColor = Pal.plastaniumBack;
 
-                            splashDamage = 120f;
-                            splashDamageRadius = 28f;
-                        }};
-                    }}
-                );
-                reqs = with(zinc, 150, diamond, 75, silicon, 150);
-            }
-        };
+                        backColor = Pal.plastaniumBack;
+                        frontColor = Pal.plastaniumFront;
+                        ejectEffect = Fx.smokeCloud;
+                        hitSound = FOSSounds.sticky;
+                        despawnEffect = Fx.explosion;
+                        despawnShake = 3f;
+
+                        splashDamage = 120f;
+                        splashDamageRadius = 28f;
+                    }};
+                }}
+            );
+        }}.reqs(with(zinc, 150, diamond, 75, silicon, 150)).produceTime(60 * 20);
     }
 }

@@ -38,6 +38,7 @@ public class WeaponSet extends StatusEffect {
         id = sets.size;
         sets.add(this);
         permanent = false;
+        outline = false;
 
         show = false;
     }
