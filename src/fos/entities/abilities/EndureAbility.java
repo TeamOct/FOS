@@ -13,13 +13,13 @@ public class EndureAbility extends Ability {
     /** Invulnerability ticks after enduring a fatal blow. */
     public float time = 60f;
     /** Visual effect during endurance. */
-    public Effect endureEffect = Fx.flakExplosionBig;
-    public float endureEffectChance = 0.05f;
+    public Effect endureEffect = Fx.fire;
+    public float endureEffectChance = 0.02f;
 
     private EventType.UnitDestroyEvent e;
 
     /** Whether this ability was already activated on a unit. */
-    boolean proc() {
+    public boolean proc() {
         return data == 1f;
     }
 
@@ -54,19 +54,6 @@ public class EndureAbility extends Ability {
     @Override
     public void update(Unit unit) {
         super.update(unit);
-
-/*
-        if (!proc() && (unit.dead || unit.health <= 0)) {
-            unit.dead = false;
-            unit.health = 0.1f;
-            unit.apply(StatusEffects.invincible, time);
-
-            endureEffect.at(unit);
-
-            // mark as activated so it doesn't activate again (I use data variable to sync state)
-            data = 1f;
-        }
-*/
 
         if (unit.hasEffect(StatusEffects.invincible) && Mathf.random() < endureEffectChance) {
             endureEffect.at(unit);

@@ -1,9 +1,11 @@
 package fos.type.units.comp;
 
-import arc.util.*;
+import arc.util.Tmp;
 import arc.util.io.*;
 import fos.core.FOSVars;
+import fos.entities.abilities.EndureAbility;
 import mindustry.entities.Units;
+import mindustry.entities.abilities.Ability;
 import mindustry.game.Team;
 import mindustry.gen.*;
 import mindustry.io.TypeIO;
@@ -26,6 +28,7 @@ abstract class BugComp implements Unitc {
     @Import transient UnitType type;
     @Import transient float x, y, rotation;
     @Import transient Team team;
+    @Import Ability[] abilities;
 
     @Override
     @Replace
@@ -43,6 +46,17 @@ abstract class BugComp implements Unitc {
             if (!other.isGrounded()) return;
             other.damageContinuousPierce(type.crushDamage);
         });
+    }
+
+    @Override
+    @Replace
+    public boolean killable() {
+        for (Ability a : abilities) {
+            if (!(a instanceof EndureAbility ea)) continue;
+            if (!ea.proc()) return false;
+        }
+
+        return type.killable(self());
     }
 
     @Override
