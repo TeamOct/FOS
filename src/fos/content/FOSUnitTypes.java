@@ -134,7 +134,7 @@ public class FOSUnitTypes {
 
     public static void load(){
         legionnaire = new FOSUnitType("legionnaire", UnitEntity.class){{
-            health = 600;
+            health = 450;
             armor = 3;
             hitSize = 12;
             rotateSpeed = 6f;
@@ -241,7 +241,8 @@ public class FOSUnitTypes {
                         spread = 4f;
                     }};
                     bullet = new SapBulletType(){{
-                        length = rangeOverride = 80f;
+                        length = 80f;
+                        rangeOverride = 76f;
                         damage = 90;
                         buildingDamageMultiplier = 2f;
                         sapStrength = 0.5f;
@@ -260,7 +261,7 @@ public class FOSUnitTypes {
             for(int i = 0; i < units; i++){
                 float x = Mathf.cos(angle) * hitSize * 0.8f;
                 float y = Mathf.sin(angle) * hitSize * 0.8f;
-                abilities.add(new UnitSpawnAbility(legionnaire, 600, x, y));
+                abilities.add(new UnitSpawnAbility(legionnaire, 720, x, y));
                 angle += Mathf.PI2 / units;
             }
         }};
