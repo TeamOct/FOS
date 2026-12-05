@@ -206,7 +206,7 @@ public class FOSBlocks {
             consumeLiquid(oxygen, 3f/60f);
             outputItems = with(cuberium, 5);
             craftTime = 60f;
-            requirements(Category.crafting, with(aluminium, 100, zinc, 75, silver, 75, titanium, 100));
+            requirements(Category.crafting, BuildVisibility.debugOnly, with(aluminium, 100, zinc, 75, silver, 75, titanium, 100));
         }};
         sublimator = new AttributeCrafter("sublimator"){{
             scaledHealth = 10;
@@ -221,7 +221,7 @@ public class FOSBlocks {
             liquidOutputDirections = new int[]{1, 3};
             craftTime = 10f;
             envEnabled = envRequired = Env.space;
-            requirements(Category.crafting, with(aluminium, 150, zinc, 100, titanium, 100));
+            requirements(Category.crafting, BuildVisibility.debugOnly, with(aluminium, 150, zinc, 100, titanium, 100));
         }};
         siliconSynthesizer = new GenericCrafter("silicon-synthesizer"){{
             scaledHealth = 40;
@@ -253,6 +253,7 @@ public class FOSBlocks {
             consumeItems(with(copper, 2, zinc, 1));
             consumeLiquid(tokicite, 0.1f);
             outputItems = with(brass, 1);
+            researchCostMultiplier = 0.1f;
             requirements(Category.crafting, with(zinc, 100, copper, 75, silicon, 150));
             craftEffect = FOSFx.brassSmelterCraft;
             drawer = new DrawMulti(
@@ -302,7 +303,7 @@ public class FOSBlocks {
                 new DrawDefault(),
                 new DrawLiquidOutputs()
             );
-            requirements(Category.crafting, with(zinc, 150, diamond, 100, silicon, 75, vanadium, 125));
+            requirements(Category.crafting, BuildVisibility.debugOnly, with(zinc, 150, diamond, 100, silicon, 75, vanadium, 125));
         }};
 
         class HiddenRecipe extends Recipe {
@@ -402,7 +403,7 @@ public class FOSBlocks {
 
             consumePower(6f);
             consumeLiquid(tokicite, 0.5f).boost();
-            requirements(Category.production, with(zinc, 50, brass, 25, silicon, 75, vanadium, 50, nickel, 45));
+            requirements(Category.production, BuildVisibility.debugOnly, with(zinc, 50, brass, 25, silicon, 75, vanadium, 50, nickel, 45));
         }};
 
         rockCrusher = new HeatProducerDrill("rock-crusher"){{
@@ -412,7 +413,7 @@ public class FOSBlocks {
             heatOutput = 4f;
             squareSprite = false;
             consumeLiquid(hydrogen, 0.01f).boost();
-            requirements(Category.production, with(rawNethratium, 30));
+            requirements(Category.production, BuildVisibility.debugOnly, with(rawNethratium, 30));
             researchCost = with(rawNethratium, 150);
             envRequired = envEnabled = Env.space;
         }};
@@ -463,14 +464,14 @@ public class FOSBlocks {
 
             drillEffect = Fx.mineImpact;
 
-            requirements(Category.production, with(zinc, 30, copper, 95, silicon, 50, vanadium, 50));
+            requirements(Category.production, BuildVisibility.debugOnly, with(zinc, 30, copper, 95, silicon, 50, vanadium, 50));
         }};
         oreDetectorSmall = new OreDetector("ore-detector-small"){{
             health = 480;
             size = 2;
             range = 8*8f;
             envRequired = envEnabled = Env.space;
-            requirements(Category.production, with(aluminium, 25, lithium, 30));
+            requirements(Category.production, BuildVisibility.debugOnly, with(aluminium, 25, lithium, 30));
             consumePower(0.3f);
         }};
         oreDetector = new OreDetector("ore-detector"){{
@@ -549,14 +550,14 @@ public class FOSBlocks {
             size = 1;
             absorbLasers = true;
             buildCostMultiplier = 3f;
-            requirements(Category.defense, with(cuberium, 6));
+            requirements(Category.defense, BuildVisibility.debugOnly, with(cuberium, 6));
         }};
         cuberiumWallLarge = new Wall("cuberium-wall-large"){{
             scaledHealth = 1200;
             size = 2;
             absorbLasers = true;
             buildCostMultiplier = 3f;
-            requirements(Category.defense, with(cuberium, 24));
+            requirements(Category.defense, BuildVisibility.debugOnly, with(cuberium, 24));
         }};
 
         helix = new ItemTurret("helix"){{
@@ -1128,7 +1129,7 @@ public class FOSBlocks {
             outlineColor = Color.valueOf("302326");
             squareSprite = false;
             consumePower(4);
-            requirements(Category.turret, with(copper, 300, diamond, 250, silicon, 250, vanadium, 175));
+            requirements(Category.turret, BuildVisibility.debugOnly, with(copper, 300, diamond, 250, silicon, 250, vanadium, 175));
         }};
         breakdown = new ItemTurret("breakdown"){{
             health = 2400;
@@ -1154,10 +1155,10 @@ public class FOSBlocks {
                 }}
             );
             drawer = new DrawTurret("lumoni-");
-            requirements(Category.turret, with(copper, 150, silicon, 100, diamond, 75, nickel, 100));
+            requirements(Category.turret, BuildVisibility.debugOnly, with(copper, 150, silicon, 100, diamond, 75, nickel, 100));
         }};
         rupture = new ItemTurret("rupture"){{
-            requirements(Category.turret, with(zinc, 1));
+            requirements(Category.turret, BuildVisibility.debugOnly, with(zinc, 1));
             health = 8000;
             size = 4;
             minRange = 300f;
@@ -1295,7 +1296,7 @@ public class FOSBlocks {
                         }}
                     );
                 }};
-                requirements(Category.turret, with(zinc, 250, silver, 300, diamond, 400, silicon, 200, vanadium, 150, nickel, 200));
+                requirements(Category.turret, BuildVisibility.debugOnly, with(zinc, 250, silver, 300, diamond, 400, silicon, 200, vanadium, 150, nickel, 200));
             }
 
             //hard-coding time
@@ -1405,7 +1406,7 @@ public class FOSBlocks {
             );
             consumeCoolant(5f).boost();
             coolantMultiplier = 0.25f;
-            requirements(Category.turret, with(silicon, 500, vanadium, 300, nickel, 250, luminium, 200));
+            requirements(Category.turret, BuildVisibility.debugOnly, with(silicon, 500, vanadium, 300, nickel, 250, luminium, 200));
         }};
         judge = new DeathrayTurret("judge1"){{
             scaledHealth = 480;
@@ -1467,7 +1468,7 @@ public class FOSBlocks {
                     }}
                 );
             }};
-            requirements(Category.turret, with(zinc, 3000, silver, 3000, diamond, 2500, silicon, 3000, vanadium, 1500, nickel, 1500, luminium, 1500));
+            requirements(Category.turret, BuildVisibility.debugOnly, with(zinc, 3000, silver, 3000, diamond, 2500, silicon, 3000, vanadium, 1500, nickel, 1500, luminium, 1500));
         }};
         newJudge = new NewDeathRayTurret("judge2"){{
             scaledHealth = 480;
@@ -1501,7 +1502,7 @@ public class FOSBlocks {
                     new DrawLiquidRegion(),
                     new DrawDefault()
             );
-            requirements(Category.turret, with(zinc, 3000, silver, 3000, diamond, 2500, silicon, 3000, vanadium, 1500, nickel, 1500, luminium, 1500));
+            requirements(Category.turret, BuildVisibility.debugOnly, with(zinc, 3000, silver, 3000, diamond, 2500, silicon, 3000, vanadium, 1500, nickel, 1500, luminium, 1500));
         }};
         bugSentry = new PowerTurret("bug-sentry"){{
             scaledHealth = 480;
@@ -1607,19 +1608,19 @@ public class FOSBlocks {
         spaceDuct = new SpaceDuct("space-duct"){{
             health = 10;
             size = 1;
-            requirements(Category.distribution, with(rawNethratium, 1));
+            requirements(Category.distribution, BuildVisibility.debugOnly, with(rawNethratium, 1));
             envRequired = Env.space;
         }};
         spaceRouter = new DuctRouter("space-router"){{
             health = 10;
             size = 1;
-            requirements(Category.distribution, with(rawNethratium, 3));
+            requirements(Category.distribution, BuildVisibility.debugOnly, with(rawNethratium, 3));
             envRequired = Env.space;
         }};
         spaceBridge = new DuctBridge("space-bridge"){{
             health = 10;
             size = 1;
-            requirements(Category.distribution, with(rawNethratium, 5, rawElithite, 3));
+            requirements(Category.distribution, BuildVisibility.debugOnly, with(rawNethratium, 5, rawElithite, 3));
             envRequired = Env.space;
         }};
         itemCatapult = new MassDriver("item-catapult"){{
@@ -1632,7 +1633,7 @@ public class FOSBlocks {
                 damage = 1f;
             }};
             consumePower(1f / 6f);
-            requirements(Category.distribution, with(aluminium, 120, lithium, 75, silver, 100, titanium, 125));
+            requirements(Category.distribution, BuildVisibility.debugOnly, with(aluminium, 120, lithium, 75, silver, 100, titanium, 125));
             envRequired = envEnabled = Env.space;
         }};
         zincBelt = new PipeConveyor("tin-belt"){{
@@ -1858,7 +1859,7 @@ public class FOSBlocks {
             heatInput = 14f;
             powerProduction = 3f;
             envEnabled |= Env.space;
-            requirements(Category.power, with(rawNethratium, 45));
+            requirements(Category.power, BuildVisibility.debugOnly, with(rawNethratium, 45));
             researchCost = with(rawNethratium, 135);
         }};
 /*
@@ -1876,7 +1877,7 @@ public class FOSBlocks {
         solarPanelMedium = new SolarGenerator("solar-panel-medium"){{
             size = 2;
             powerProduction = 0.5f;
-            requirements(Category.power, with(lithium, 50, copper, 75, rawElithite, 50));
+            requirements(Category.power, BuildVisibility.debugOnly, with(lithium, 50, copper, 75, rawElithite, 50));
         }};
 
         copperBattery = new Battery("copper-battery"){{
@@ -2284,7 +2285,7 @@ public class FOSBlocks {
             itemCapacity = 0;
             unitCapModifier = 0;
             squareSprite = false;
-            requirements(Category.effect, with(zinc, 1500));
+            requirements(Category.effect, BuildVisibility.debugOnly, with(zinc, 1500));
         }};
         coreFortress = new DetectorCoreBlock("core-fortress"){{
             health = 2800;
@@ -2318,7 +2319,7 @@ public class FOSBlocks {
             itemCapacity = 8000;
             unitType = FOSUnitTypes.king; //TODO: replace
             squareSprite = false;
-            requirements(Category.effect, with(zinc, 150000));
+            requirements(Category.effect, BuildVisibility.debugOnly, with(zinc, 150000));
         }};
         zincUnloader = new Unloader("zinc-unloader"){{
             health = 60;
@@ -2362,12 +2363,12 @@ public class FOSBlocks {
             buildCostMultiplier = 0.5f;
             consumePower(60);
             consumeItems(with(titanium, 5000, zinc, 5000, silver, 5000));
-            requirements(Category.effect, with(aluminium, 10000, rawElithite, 8000, zinc, 16000, silver, 15000, titanium, 10000, cuberium, 8000));
+            requirements(Category.effect, BuildVisibility.debugOnly, with(aluminium, 10000, rawElithite, 8000, zinc, 16000, silver, 15000, titanium, 10000, cuberium, 8000));
         }};
         cliffDetonator = new CliffExplosive("cliff-detonator"){{
             health = 40;
             size = 1;
-            requirements(Category.effect, with(titanium, 75, lithium, 150));
+            requirements(Category.effect, BuildVisibility.debugOnly, with(titanium, 75, lithium, 150));
         }};
         surfaceDetonator = new SurfaceExplosive("surface-detonator"){{
             health = 160;
@@ -2388,7 +2389,7 @@ public class FOSBlocks {
             consumePower(10f);
             consumeLiquid(hydrogen, 300);
             launchBlock = coreFortress;
-            requirements(Category.effect, BuildVisibility.campaignOnly, with(aluminium, 5000, titanium, 3000, lithium, 2500, zinc, 2500, copper, 2000, cuberium, 2000));
+            requirements(Category.effect, BuildVisibility.debugOnly, with(aluminium, 5000, titanium, 3000, lithium, 2500, zinc, 2500, copper, 2000, cuberium, 2000));
         }};
         archiveBlock = new ArchiveBlock("archive-block"){{
             size = 5;

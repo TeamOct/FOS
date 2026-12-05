@@ -23,6 +23,7 @@ import mindustry.ui.*;
 import mindustry.world.*;
 import mindustry.world.consumers.ConsumeItemDynamic;
 import mindustry.world.draw.*;
+import mindustry.world.meta.Stat;
 
 import static mindustry.Vars.*;
 
@@ -114,6 +115,41 @@ public class UpgradeCenter extends Block {
             () -> Core.bundle.format("bar.progress", Strings.autoFixed(e.fraction() * 100f, 0)),
             () -> Pal.ammo,
             e::fraction));
+    }
+
+    @Override
+    public void setStats() {
+        super.setStats();
+
+        stats.remove(Stat.itemCapacity); // it's dynamic, no point in showing
+        stats.add(Stat.output, table -> {
+            table.row();
+            table.add(Core.bundle.get("block.fos-upgrade-center.outputs")).left().growX()
+                .margin(8f).colspan(selectionColumns);
+            table.row();
+
+            int col = 1;
+            for (WeaponSet s : WeaponSet.sets) {
+                table.button(b -> {
+                    if (s.unlockedNow())
+                        b.image(s.uiIcon).size(48f);
+                    else
+                        b.image(Icon.lock).size(48f);
+
+                    ui.addDescTooltip(b, s.unlockedNow() ? s.localizedName : Core.bundle.get("locked"));
+                },
+                s.unlockedNow() ? Styles.flati : Styles.graySquarei,
+                () -> {
+                    ui.content.show(s);
+                }).disabled(!s.unlockedNow()).fillX().margin(8f).align(Align.center);
+
+                col++;
+                if (col > selectionColumns) {
+                    col = 1;
+                    table.row();
+                }
+            }
+        });
     }
 
     @SuppressWarnings("unused")

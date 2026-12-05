@@ -48,6 +48,7 @@ core.with {
                     "java": true,
                     "main": "fos.core.FOSMod",
                     "hidden": false,
+                    "hideBrowser": true,
                     "dependencies": [ "multicrafter" ]
             )
         }

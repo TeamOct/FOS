@@ -251,10 +251,10 @@ public class LumoniTechTree {
 
             // ITEMS
             nodeProduce(zinc, () -> {
+                node(quartz, () -> {
+                    nodeProduce(silicon, Seq.with(new Research(siliconSynthesizer)), () -> {});
+                });
                 nodeProduce(diamond, () -> {
-                    node(quartz, Seq.with(new Research(siliconSynthesizer)), () -> {
-                        nodeProduce(silicon, () -> {});
-                    });
                     nodeProduce(vanadium, () -> {
                         nodeProduce(sulphur, Seq.with(new Research(arkyciteRefinery)), () -> {});
                         soontm();

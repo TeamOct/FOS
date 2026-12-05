@@ -244,16 +244,6 @@ public class FOSMod extends Mod {
             });
             t.row();
             t.add(coll);
-/*
-            t.checkPref("fos-debugmode", false, b -> {
-                if (b) {
-                    ui.showConfirm("@warning", "@fos-dangerzone", () -> {
-                        settings.put("fos-debugmode", true);
-                    });
-                } else
-                    settings.put("fos-debugmode", false);
-            });
-*/
         });
     }
 

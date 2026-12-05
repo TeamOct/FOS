@@ -10,6 +10,7 @@ public class FOSFluids {
         oxygen = new Liquid("oxygen", Color.valueOf("ffbdd4")){{
             gas = true;
             flammability = 0.8f;
+            hidden = true;
         }};
         tokicite = new Liquid("tokicite", Color.valueOf("d16792")){{
             viscosity = 0.95f;

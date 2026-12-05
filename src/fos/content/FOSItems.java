@@ -25,6 +25,7 @@ public class FOSItems {
         nickel = new Item("nickel", Color.valueOf("a3bda7")){{
             hardness = 3;
             cost = 1.5f;
+            hidden = true;
         }};
         quartz = new Item("quartz", Color.valueOf("ffffff"));
         brass = new Item("brass", Color.valueOf("b57050")){{
@@ -37,6 +38,7 @@ public class FOSItems {
         }};
         cuberium = new Item("cuberium", Color.valueOf("855992")){{
             cost = 3f;
+            hidden = true;
         }};
         diamond = new Item("diamond", Color.valueOf("b6cdec")){{
             cost = 2.8f;
@@ -50,11 +52,13 @@ public class FOSItems {
         silver = new Item("silver", Color.valueOf("813ba1")){{
             cost = 4f;
             hardness = 6;
+            hidden = true;
         }};
         luminium = new Item("luminium", Color.valueOf("72cbcf")){
             {
                 cost = 5.9f;
                 hardness = 7;
+                hidden = true;
             }
 /*
             @Override
@@ -69,19 +73,24 @@ public class FOSItems {
         rawNethratium = new Item("raw-nethratium", Color.valueOf("974545")){{
             hardness = 1;
             cost = 0.8f;
+            hidden = true;
         }};
         rawElbium = new Item("raw-elbium", Color.valueOf("975c43")){{
             hardness = 1;
+            hidden = true;
         }};
         rawElithite = new Item("raw-elithite", Color.valueOf("4e4f55")){{
             hardness = 1;
+            hidden = true;
         }};
         aluminium = new Item("aluminium", Color.valueOf("de8900")){{
             radioactivity = 0.1f;
+            hidden = true;
         }};
         lithium = new Item("lithium", Color.valueOf("b6e358")){{
             hardness = 1;
             cost = 1.4f;
+            hidden = true;
         }};
 
         uxerdItems.addAll(rawNethratium, rawElbium, rawElithite, aluminium, zinc, silver, lithium, titanium, cuberium);

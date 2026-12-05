@@ -77,6 +77,7 @@ public class WeaponSet extends StatusEffect {
         super.setStats();
 
         stats.add(Stat.buildCost, reqs.length == 0 ? StatValues.string("[gray]" + Core.bundle.get("none") + "[]") : StatValues.items(reqs));
+        stats.add(Stat.productionTime, produceTime / 60f, StatUnit.seconds);
         stats.add(Stat.weapons, StatValues.weapons(FOSUnitTypes.weaponSetInit, weapons));
         if (abilities.any()) {
             stats.add(Stat.abilities, StatValues.abilities(abilities));
