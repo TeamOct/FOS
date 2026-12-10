@@ -125,30 +125,34 @@ public class UpgradeCenter extends Block {
         stats.add(Stat.output, table -> {
             table.row();
             table.add(Core.bundle.get("block.fos-upgrade-center.outputs")).left().growX()
-                .margin(8f).colspan(selectionColumns);
+                .margin(8f);
             table.row();
 
-            int col = 1;
-            for (WeaponSet s : WeaponSet.sets) {
-                table.button(b -> {
-                    if (s.unlockedNow())
-                        b.image(s.uiIcon).size(48f);
-                    else
-                        b.image(Icon.lock).size(48f);
+            table.table(other -> {
+                int col = 1;
+                for (WeaponSet s : WeaponSet.sets) {
+                    boolean unlocked = (state.isGame() ? s.unlockedNowHost() : s.unlocked());
 
-                    ui.addDescTooltip(b, s.unlockedNow() ? s.localizedName : Core.bundle.get("locked"));
-                },
-                s.unlockedNow() ? Styles.flati : Styles.graySquarei,
-                () -> {
-                    ui.content.show(s);
-                }).disabled(!s.unlockedNow()).fillX().margin(8f).align(Align.center);
+                    other.button(b -> {
+                        if (unlocked)
+                            b.image(s.uiIcon).size(48f);
+                        else
+                            b.image(Icon.lock).size(48f);
 
-                col++;
-                if (col > selectionColumns) {
-                    col = 1;
-                    table.row();
+                        ui.addDescTooltip(b, unlocked ? s.localizedName : Core.bundle.get("locked"));
+                    },
+                    Styles.defaulti,
+                    () -> {
+                        ui.content.show(s);
+                    }).disabled(!unlocked).margin(8f).align(Align.center);
+
+                    col++;
+                    if (col > selectionColumns) {
+                        col = 1;
+                        other.row();
+                    }
                 }
-            }
+            }).center();
         });
     }
 
@@ -168,6 +172,8 @@ public class UpgradeCenter extends Block {
         }
 
         public void upgrade(Player player) {
+            if (!(player.unit() instanceof LumoniPlayerc)) return;
+
             consume();
             progress = 0;
 

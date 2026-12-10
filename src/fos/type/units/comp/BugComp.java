@@ -3,7 +3,6 @@ package fos.type.units.comp;
 import arc.util.Tmp;
 import arc.util.io.*;
 import fos.core.FOSVars;
-import fos.entities.abilities.EndureAbility;
 import mindustry.entities.Units;
 import mindustry.entities.abilities.Ability;
 import mindustry.game.Team;
@@ -46,17 +45,6 @@ abstract class BugComp implements Unitc {
             if (!other.isGrounded()) return;
             other.damageContinuousPierce(type.crushDamage);
         });
-    }
-
-    @Override
-    @Replace
-    public boolean killable() {
-        for (Ability a : abilities) {
-            if (!(a instanceof EndureAbility ea)) continue;
-            if (!ea.proc()) return false;
-        }
-
-        return type.killable(self());
     }
 
     @Override

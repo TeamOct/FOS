@@ -9,8 +9,10 @@ import arc.math.geom.Rect;
 import arc.struct.Seq;
 import arc.util.Log;
 import fos.core.FOSVars;
+import fos.entities.abilities.EndureAbility;
 import fos.gen.*;
 import fos.world.draw.FOSStats;
+import mindustry.entities.abilities.Ability;
 import mindustry.gen.*;
 import mindustry.graphics.MultiPacker;
 import mindustry.type.*;
@@ -36,6 +38,16 @@ public class FOSUnitType extends UnitType {
     public void setStats() {
         super.setStats();
         stats.add(FOSStats.damageReduction, Mathf.round(absorption * 100) + "%");
+    }
+
+    @Override
+    public boolean killable(Unit unit) {
+        for (Ability a : unit.abilities) {
+            if (!(a instanceof EndureAbility ea)) continue;
+            if (!ea.proc()) return false;
+        }
+
+        return super.killable(unit);
     }
 
     @Override

@@ -23,8 +23,6 @@ public class EndureAbility extends Ability {
         return data == 1f;
     }
 
-
-
     public EndureAbility() {}
 
     public EndureAbility(float time) {
@@ -38,8 +36,10 @@ public class EndureAbility extends Ability {
     }
 
     @Override
-    public void death(Unit unit) {
-        if (!proc()) {
+    public void update(Unit unit) {
+        super.update(unit);
+
+        if (unit.health <= 0f && !proc()) {
             unit.dead = false;
             unit.health = 1f;
             unit.apply(StatusEffects.invincible, time);
@@ -49,11 +49,6 @@ public class EndureAbility extends Ability {
             // mark as activated so it doesn't activate again (I use data variable to sync state)
             data = 1f;
         }
-    }
-
-    @Override
-    public void update(Unit unit) {
-        super.update(unit);
 
         if (unit.hasEffect(StatusEffects.invincible) && Mathf.random() < endureEffectChance) {
             endureEffect.at(unit);
