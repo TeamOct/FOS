@@ -5,18 +5,20 @@ import arc.graphics.Color;
 import fos.audio.FOSSounds;
 import fos.entities.abilities.UnitResistanceAbility;
 import fos.entities.bullet.StickyBulletType;
-import fos.entities.bullet.player.*;
+import fos.entities.bullet.player.PlayerBasicBulletType;
 import fos.type.WeaponSet;
 import mindustry.Vars;
 import mindustry.content.Fx;
 import mindustry.entities.abilities.*;
 import mindustry.entities.bullet.*;
 import mindustry.entities.pattern.ShootAlternate;
+import mindustry.entities.units.WeaponMount;
 import mindustry.game.EventType;
-import mindustry.gen.Sounds;
+import mindustry.gen.*;
 import mindustry.graphics.Pal;
 import mindustry.type.Weapon;
 import mindustry.type.weapons.*;
+import mindustry.world.meta.Stat;
 
 import static fos.content.FOSItems.*;
 import static mindustry.content.Items.*;
@@ -266,24 +268,41 @@ public class FOSWeaponModules {
         //shotgun4 = new WeaponSet("shotgun4", new Weapon()).reqs(with(lead, 1));
 
         // SUPPORT MODULES
-        support1 = new WeaponSet("support1"){{
-            weapons.add(new BuildWeapon("fos-support-mount1"));
-            abilities.add(
-                new StatusFieldAbility(FOSStatuses.buildBoost, 60, 30, 1){{
-                    activeEffect = Fx.none;
-                }}
-            );
-            reqs = empty;
-        }};
+        support1 = new WeaponSet("support1"){
+            {
+                weapons.add(new BuildWeapon("fos-support-mount1"){{
+                    x = -9.125f; y = 1.5f;
+                    shootX = -1; shootY = 4;
+                    rotate = false;
+                }});
+                abilities.add(
+                    new StatusFieldAbility(FOSStatuses.buildBoost, 60, 30, 1){{
+                        activeEffect = Fx.none;
+                        display = false;
+                    }}
+                );
+                reqs = empty;
+            }
+
+            @Override
+            public void setStats() {
+                super.setStats();
+                stats.addMultModifier(Stat.buildSpeedMultiplier, FOSStatuses.buildBoost.buildSpeedMultiplier);
+            }
+        };
         support2 = new WeaponSet("support2", new Weapon("fos-support-mount2"){{
             x = 0; y = 0;
-            rotate = false;
+            rotate = true;
+            rotateSpeed = 3f;
             top = true;
             reload = 10f;
             mirror = false;
             inaccuracy = 4f;
             shootCone = 10f;
-            recoil = 2f;
+            recoil = 0f;
+
+            shootSound = Sounds.shootLaser;
+
             bullet = new PlayerBasicBulletType(){{
                 lifetime = 30f; speed = 4f;
 
@@ -292,7 +311,8 @@ public class FOSWeaponModules {
                 backColor = Pal.heal;
                 frontColor = Color.white;
                 shootEffect = Fx.shootHeal;
-                shootSound = Sounds.shootLaser;
+                smokeEffect = Fx.none;
+                despawnEffect = Fx.none;
 
                 damage = 0;
                 collidesTeam = true;
@@ -302,6 +322,24 @@ public class FOSWeaponModules {
             }};
         }}).reqs(with(zinc, 50, copper, 100));
         support3 = new WeaponSet("support3"){{
+            weapons.add(
+                new Weapon("fos-support-mount3"){
+                    {
+                        x = 0; y = 2;
+                        rotate = false;
+                        mirror = false;
+                        predictTarget = false;
+                        display = false;
+                        bullet = new BulletType();
+                        useAttackRange = false;
+                    }
+
+                    @Override
+                    public void update(Unit unit, WeaponMount mount) {
+                        // no
+                    }
+                }
+            );
             abilities.add(
                 new EnergyFieldAbility(0f, 40f, 64f){{
                     x = 0; y = 2;
@@ -332,7 +370,6 @@ public class FOSWeaponModules {
             );
 
             customIcon = true;
-            outline = false;
 
             Events.on(EventType.ContentInitEvent.class, e -> {
                 abilities.add(
@@ -343,7 +380,6 @@ public class FOSWeaponModules {
         }}.reqs(with(zinc, 200, copper, 125, silicon, 150)).produceTime(60 * 20);
         citadelStickyLauncher = new WeaponSet("citadel-stickybomb-launcher"){{
             description = Core.bundle.getOrNull(getContentType() + "." + this.name + ".description" + (Vars.mobile ? "-mobile" : ""));
-            outline = false;
 
             weapons.add(
                 new Weapon("fos-citadel-stickybomb-launcher"){{

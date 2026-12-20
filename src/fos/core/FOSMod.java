@@ -77,6 +77,9 @@ public class FOSMod extends Mod {
             FOSCacheLayers.init();
         }
 
+        FOSTeams.load();
+        FOSTeamEntries.load();
+
         SplashTexts.load();
 
         FOSAttributes.load();
@@ -115,8 +118,6 @@ public class FOSMod extends Mod {
         FOSIcons.load();
         FOSMenus.load();
 
-        //init modded teams
-        FOSTeams.load();
         AcidController.init();
     }
 

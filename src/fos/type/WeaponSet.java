@@ -6,9 +6,9 @@ import arc.struct.Seq;
 import fos.content.FOSUnitTypes;
 import fos.gen.LumoniPlayerc;
 import mindustry.core.UI;
+import mindustry.ctype.*;
 import mindustry.entities.abilities.Ability;
 import mindustry.entities.units.WeaponMount;
-import mindustry.gen.Unit;
 import mindustry.type.*;
 import mindustry.world.meta.*;
 
@@ -16,7 +16,7 @@ import mindustry.world.meta.*;
 /**
  * FOR MODDERS... AND SCHEME SIZE HACKERS, APPARENTLY: applying this "status effect" will have no effect whatsoever
  */
-public class WeaponSet extends StatusEffect {
+public class WeaponSet extends UnlockableContent {
     public static Seq<WeaponSet> sets = new Seq<>();
 
     public int id;
@@ -37,10 +37,7 @@ public class WeaponSet extends StatusEffect {
         super(name);
         id = sets.size;
         sets.add(this);
-        permanent = false;
-        outline = false;
-
-        show = false;
+        databaseCategory = "fos-weaponsets";
     }
 
     public WeaponSet(String name, Weapon... weapons) {
@@ -55,6 +52,11 @@ public class WeaponSet extends StatusEffect {
 
     public WeaponSet(String name, Seq<Ability> abilities) {
         this(name, abilities, new Weapon());
+    }
+
+    @Override
+    public ContentType getContentType() {
+        return ContentType.mech_UNUSED;
     }
 
     @Override
@@ -82,11 +84,6 @@ public class WeaponSet extends StatusEffect {
         if (abilities.any()) {
             stats.add(Stat.abilities, StatValues.abilities(abilities));
         }
-    }
-
-    @Override
-    public void applied(Unit unit, float time, boolean extend) {
-        unit.unapply(this);
     }
 
     @Override
