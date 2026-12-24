@@ -45,6 +45,7 @@ For more advanced options (such as copying the built JAR file somewhere else, la
 - Programmers: [@Slotterleet](https://github.com/Slotterleet) (sl0tterleet), [@nekit508](https://github.com/nekit508) (nekit508), [@Durmiendo](https://github.com/durmiendo) (durmiendoo)
 - Artists: [@NotTheGrawx](https://github.com/NotTheGrawx) (_motyaka), [@DoSh1K883](https://github.com/DoSh1K883) (captain_doshik), [@Krita-Burstflakes](https://github.com/Krita-Burstflakes) (krita47)
 - Composer: [@SaigoN0Nozomi](https://github.com/SaigoN0Nozomi) (saigononozomi)
+- Balancers / Idea Generators: [@fghjk455rg](https://github.com/fghjk455rg) (enless200), [@KOCTOLOM](https://github.com/koctolom) (kostolom9777)
 - Translator: [@Slotterleet](https://github.com/Slotterleet) (sl0tterleet) - Russian
 
 ## Special Thanks

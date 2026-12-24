@@ -30,4 +30,7 @@ gen/
 ### Audacity files
 *.aup3
 
+### Lamina projects
+res/sprites/sectors/*.json
+
 cacheDir
