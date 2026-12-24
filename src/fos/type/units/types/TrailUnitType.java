@@ -12,8 +12,8 @@ public class TrailUnitType extends FOSUnitType {
     public Class<? extends Trail> trailType = Trail.class;
     public Seq<Vec2> trailCoords = new Seq<>();
 
-    public <T extends Unit> TrailUnitType(String name, Class<T> type) {
-        super(name, type);
+    public TrailUnitType(String name) {
+        super(name);
     }
 
     @Override

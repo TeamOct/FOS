@@ -26,12 +26,9 @@ public class FOSUnitType extends UnitType {
      */
     public float absorption = 0f;
 
-    @SuppressWarnings("unchecked")
-    public <T extends Unit> FOSUnitType(String name, Class<T> type) {
+    public FOSUnitType(String name) {
         super(name);
         outlineColor = Color.valueOf("2b2f36");
-        constructor = EntityRegistry.content(name, type, n -> EntityMapping.map(this.name));
-        if (constructor == null) throw new IllegalArgumentException("Unit entity class `" + type + "` with name '" + name + "' not registered.");
     }
 
     @Override

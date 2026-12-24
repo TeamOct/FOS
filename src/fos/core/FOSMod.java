@@ -92,7 +92,10 @@ public class FOSMod extends Mod {
 
         FOSWeathers.load();
         FOSWeaponModules.load();
+
         FOSUnitTypes.load();
+        EntityRegistry.registerUnits();
+
         FOSBlocks.load();
         FOSSchematics.load();
         FOSPlanets.load();

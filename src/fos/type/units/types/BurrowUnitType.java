@@ -5,8 +5,8 @@ import mindustry.game.Team;
 import mindustry.gen.Unit;
 
 public class BurrowUnitType extends BugUnitType {
-    public <T extends Unit> BurrowUnitType(String name, Class<T> type) {
-        super(name, type);
+    public BurrowUnitType(String name) {
+        super(name);
     }
 
     //hopefully I did not break everything.

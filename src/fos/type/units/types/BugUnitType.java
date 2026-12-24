@@ -24,12 +24,12 @@ import static arc.graphics.g2d.Draw.xscl;
 
 /** Just a template for bugs. */
 public class BugUnitType extends FOSUnitType {
-    public <T extends Unit> BugUnitType(String name, Class<T> type) {
-        this(name, type, false);
+    public BugUnitType(String name) {
+        this(name, false);
     }
 
-    public <T extends Unit> BugUnitType(String name, Class<T> type, boolean flying) {
-        super(name, type);
+    public BugUnitType(String name, boolean flying) {
+        super(name);
         isEnemy = false;
         canDrown = false; // FIXME: they still drown for some reason
         omniMovement = flying;
@@ -52,8 +52,8 @@ public class BugUnitType extends FOSUnitType {
         deathSound = Sounds.plantBreak;
         groundLayer = Layer.legUnit - 0.01f;
     }
-    public <T extends Unit> BugUnitType(String name, Class<T> type, boolean flying, boolean melee) {
-        this(name, type, flying);
+    public BugUnitType(String name, boolean flying, boolean melee) {
+        this(name, flying);
 
         // weaponless unit's range depends on its mineRange, apparently...
         if (melee) this.mineRange = 0.01f;

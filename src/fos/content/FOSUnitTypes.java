@@ -26,11 +26,6 @@ import mindustry.entities.bullet.*;
 import mindustry.entities.part.*;
 import mindustry.entities.pattern.*;
 import mindustry.gen.*;
-import mindustry.gen.ElevationMoveUnit;
-import mindustry.gen.LegsUnit;
-import mindustry.gen.MechUnit;
-import mindustry.gen.TankUnit;
-import mindustry.gen.UnitEntity;
 import mindustry.graphics.*;
 import mindustry.type.*;
 import mindustry.type.weapons.*;
@@ -133,7 +128,7 @@ public class FOSUnitTypes {
         weaponSetInit;
 
     public static void load(){
-        legionnaire = new FOSUnitType("legionnaire", UnitEntity.class){{
+        legionnaire = new FOSUnitType("legionnaire"){{
             health = 450;
             armor = 3;
             hitSize = 12;
@@ -172,7 +167,7 @@ public class FOSUnitTypes {
             );
             controller = u -> new ProtectorAI();
         }};
-        legionnaireReplica = new FOSUnitType("legionnaire-replica", UnitEntity.class){{
+        legionnaireReplica = new FOSUnitType("legionnaire-replica"){{
             health = 350;
             hitSize = 12;
             rotateSpeed = 6f;
@@ -207,7 +202,7 @@ public class FOSUnitTypes {
             );
             controller = u -> new ProtectorAI();
         }};
-        legion = new BossUnitType("legion", MechUnit.class){{
+        legion = new BossUnitType("legion"){{
             health = 4500;
             armor = 15;
             hitSize = 25;
@@ -265,7 +260,7 @@ public class FOSUnitTypes {
                 angle += Mathf.PI2 / units;
             }
         }};
-        citadel = new BossUnitType("citadel", DamageAbsorbMechUnit.class){
+        citadel = new BossUnitType("citadel"){
             {
                 health = 9000;
                 armor = 20;
@@ -375,7 +370,7 @@ public class FOSUnitTypes {
             }
         };
         //TODO: campaign boss
-        warden = new BossUnitType("warden", TankUnit.class){{
+        warden = new BossUnitType("warden"){{
             health = 4500;
             armor = 15;
             hitSize = 36;
@@ -510,7 +505,7 @@ public class FOSUnitTypes {
             });
             aiController = GroundAI::new;
         }};
-        myriad = new BossUnitType("myriad", TankUnit.class){{
+        myriad = new BossUnitType("myriad"){{
             hitSize = 47f;
             treadPullOffset = 1;
             speed = 0.48f;
@@ -658,7 +653,7 @@ public class FOSUnitTypes {
             }});
         }};
 
-        lord = new LumoniPlayerUnitType("lord", LegsLumoniPlayerUnit.class){{
+        lord = new LumoniPlayerUnitType("lord"){{
             health = 1200;
             armor = 3;
             hitSize = 10;
@@ -673,7 +668,7 @@ public class FOSUnitTypes {
 
             weapons.add(FOSWeaponModules.standard1.weapons);
         }};
-        king = new LumoniPlayerUnitType("king", LegsLumoniPlayerUnit.class){{
+        king = new LumoniPlayerUnitType("king"){{
             health = 2000;
             armor = 6;
             hitSize = 15;
@@ -700,7 +695,7 @@ public class FOSUnitTypes {
             weapons.add(FOSWeaponModules.standard2.weapons);
         }};
 
-        sergeant = new TrailUnitType("sergeant", TankUnit.class){{
+        sergeant = new TrailUnitType("sergeant"){{
             squareShape = true;
             omniMovement = false;
             rotateMoveFirst = true;
@@ -778,7 +773,7 @@ public class FOSUnitTypes {
                 }}
             );
         }};
-        lieutenant = new TrailUnitType("lieutenant", ElevationMoveUnit.class){{
+        lieutenant = new TrailUnitType("lieutenant"){{
             health = 1600;
             armor = 6;
             hitSize = 16;
@@ -860,7 +855,7 @@ public class FOSUnitTypes {
                 }}
             );
         }};
-        captain = new TrailUnitType("captain", UnitEntity.class){{
+        captain = new TrailUnitType("captain"){{
             health = 4200;
             armor = 8;
             absorption = 0.15f;
@@ -920,7 +915,7 @@ public class FOSUnitTypes {
             );
         }};
 
-        radix = new FOSUnitType("radix", LegsUnit.class){{
+        radix = new FOSUnitType("radix"){{
             health = 1000;
             armor = 5;
             speed = 0.6f;
@@ -976,7 +971,7 @@ public class FOSUnitTypes {
                     }}
             );
         }};
-        foetus = new FOSUnitType("foetus", LegsUnit.class){{
+        foetus = new FOSUnitType("foetus"){{
             health = 1950;
             armor = 5;
             speed = 0.4f;
@@ -1031,7 +1026,7 @@ public class FOSUnitTypes {
                 }};
             }});
         }};
-        vitarus = new FOSUnitType("vitarus", DamageAbsorbLegsUnit.class){{
+        vitarus = new FOSUnitType("vitarus"){{
             health = 3100;
             armor = 7;
             absorption = 0.1f;
@@ -1115,18 +1110,7 @@ public class FOSUnitTypes {
             );
         }};
 
-/*
-        testOverdrive = new UnitType("test-overdrive"){{
-            health = 360;
-            hitSize = 12;
-            rotateSpeed = 10f;
-            flying = true;
-            speed = 1.2f;
-            hidden = true; // TODO: unused
-        }};
-*/
-
-        assault = new FOSUnitType("assault", ElevationMoveUnit.class){{
+        assault = new FOSUnitType("assault"){{
             health = 800;
             //armor = 2f;
             hitSize = 9f;
@@ -1175,7 +1159,7 @@ public class FOSUnitTypes {
                 }}
             );
         }};
-        abrupt = new FOSUnitType("abrupt", ElevationMoveUnit.class){{
+        abrupt = new FOSUnitType("abrupt"){{
             health = 1600;
             armor = 4;
             speed = 1.5f;
@@ -1240,7 +1224,7 @@ public class FOSUnitTypes {
                 }}
             );
         }};
-        brunt = new FOSUnitType("brunt", UnitEntity.class){{
+        brunt = new FOSUnitType("brunt"){{
             health = 2800;
             armor = 20f;
             speed = 1.4f;
@@ -1327,22 +1311,7 @@ public class FOSUnitTypes {
             );
         }};
 
-/*
-        vulture = new CarrierUnitType("vulture"){{
-            health = 400;
-            speed = 2f;
-            hitSize = 16f;
-            payloadCapacity = 8f * 8f;
-            engineOffset = 10f;
-            flying = true;
-            omniMovement = true;
-            lowAltitude = true;
-            hidden = true; // TODO: unused
-            controller = u -> new CarrierAI();
-        }};
-*/
-
-        bugSmall = new BugUnitType("bug-small", BugFOSCrawlUnit.class, false, true){{
+        bugSmall = new BugUnitType("bug-small", false, true){{
             health = 160;
             armor = 8;
             hitSize = 16f;
@@ -1362,7 +1331,7 @@ public class FOSUnitTypes {
             firstRequirements = ItemStack.with(zinc, 5);
         }};
 
-        bugMedium = new BugUnitType("bug-medium", BugFOSCrawlUnit.class, false, true){{
+        bugMedium = new BugUnitType("bug-medium", false, true){{
             health = 480;
             armor = 15;
             hitSize = 18f;
@@ -1383,7 +1352,7 @@ public class FOSUnitTypes {
         }};
 
         // TODO
-        terrapod = new BugUnitType("terrapod", BugFOSCrawlUnit.class, false){{
+        terrapod = new BugUnitType("terrapod", false){{
             health = 14000;
             armor = 12;
             absorption = 0.75f;
@@ -1395,7 +1364,7 @@ public class FOSUnitTypes {
             segmentMag = 6f;
         }};
 
-        spewer = new BugUnitType("spewer", BugLegsUnit.class, false){{
+        spewer = new BugUnitType("spewer", false){{
             health = 130;
             armor = 5;
             absorption = 0;
@@ -1501,7 +1470,7 @@ public class FOSUnitTypes {
             firstRequirements = ItemStack.with(copper, 5);
         }};
 
-        purger = new BugUnitType("purger", BugLegsUnit.class, false){{
+        purger = new BugUnitType("purger", false){{
             health = 350;
             armor = 8;
             absorption = 0;
@@ -1601,7 +1570,7 @@ public class FOSUnitTypes {
             firstRequirements = ItemStack.with(copper, 5, diamond, 3);
         }};
 
-        bugFlyingSmall = new BugUnitType("bug-flying-small", BugUnit.class, true, true){{
+        bugFlyingSmall = new BugUnitType("bug-flying-small", true, true){{
             health = 60;
             armor = 1;
             hitSize = 6f;
@@ -1634,7 +1603,7 @@ public class FOSUnitTypes {
                 }}
             );
         }};
-        bugFlyingMedium = new BugUnitType("bug-flying-medium", BugUnit.class, true){{
+        bugFlyingMedium = new BugUnitType("bug-flying-medium", true){{
             health = 200;
             armor = 2;
             hitSize = 12f;
@@ -1665,7 +1634,7 @@ public class FOSUnitTypes {
             );
         }};
 
-        bugWorker = new BugUnitType("bug-worker", BWorkerMinerUnit.class){{
+        bugWorker = new BugUnitType("bug-worker"){{
             health = 140;
             absorption = 0.1f;
             speed = 0.6f;
@@ -1690,7 +1659,7 @@ public class FOSUnitTypes {
             playerControllable = false;
         }};
 
-        bugScout = new BugUnitType("bug-scout", UnitEntity.class){{
+        bugScout = new BugUnitType("bug-scout"){{
             health = 120;
             speed = 1.4f;
             flying = true;
@@ -1705,7 +1674,7 @@ public class FOSUnitTypes {
             controller = u -> new ScoutBugAI();
         }};
 
-        grain = new BurrowUnitType("grain", BugBurrowLegsUnit.class){{
+        grain = new BurrowUnitType("grain"){{
             health = 900;
             absorption = 0.15f;
             hitSize = 40f;
@@ -1781,7 +1750,7 @@ public class FOSUnitTypes {
             );
         }};
 
-        draug = new FOSUnitType("draug", BuildingTetherMinerUnit.class){{
+        draug = new FOSUnitType("draug"){{
             health = 110;
             armor = 2;
             hitSize = 10f;
@@ -1803,7 +1772,7 @@ public class FOSUnitTypes {
             // you have incurred my wrath. prepare to die.
         }};
 
-        weaponSetInit = new FOSUnitType("weapon-set-init", UnitEntity.class){{
+        weaponSetInit = new FOSUnitType("weapon-set-init"){{
             hidden = true;
             internal = true;
             for (var s : WeaponSet.sets) {
