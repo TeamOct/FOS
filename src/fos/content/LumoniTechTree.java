@@ -14,7 +14,7 @@ import static fos.content.FOSUnitTypes.*;
 import static fos.content.FOSUnitTypes.citadel;
 import static fos.content.FOSWeaponModules.*;
 import static mindustry.content.Items.*;
-import static mindustry.content.Liquids.water;
+import static mindustry.content.Liquids.*;
 import static mindustry.content.TechTree.*;
 import static mindustry.game.Objectives.*;
 
@@ -79,7 +79,7 @@ public class LumoniTechTree {
             });
 
             // UNIT FACTORIES. TODO
-            node(destroyerFactory, Seq.with(new SectorComplete(intruders)), () -> {
+            node(destroyerFactory, Seq.with(new SectorComplete(invaders)), () -> {
                 node(assault, ItemStack.with(), Seq.with(new Research(destroyerFactory)), () -> {
                     soontm();
 /*
@@ -159,7 +159,7 @@ public class LumoniTechTree {
 
             // UNDERGROUND DRILLS
             node(zincDrill, () ->
-                node(diamondDrill, Seq.with(new OnSector(intruders)), () -> {
+                node(diamondDrill, Seq.with(new OnSector(invaders)), () -> {
                     node(surfaceDetonator);
                     soontm();
                 })
@@ -288,18 +288,15 @@ public class LumoniTechTree {
             // FLUIDS
             nodeProduce(water, () -> {
                 nodeProduce(tokicite, () -> {});
-                soontm();
-/*
                 nodeProduce(arkycite, () -> {
-                    nodeProduce(oil, () -> {});
+                    /*nodeProduce(oil, () -> {});*/
                 });
-*/
             });
 
             // SECTORS
             node(awakening, () -> {
                 node(rwf, Seq.with(new SectorComplete(awakening)), () -> {
-                    node(intruders, Seq.with(new SectorComplete(rwf)), () -> {
+                    node(invaders, Seq.with(new SectorComplete(rwf)), () -> {
                         soontm();
 /*
                         node(conflict, Seq.with(new SectorComplete(intruders)), () -> {
@@ -311,7 +308,7 @@ public class LumoniTechTree {
                             soontm();
                         });
 */
-                        node(hostiles, Seq.with(new SectorComplete(intruders)), () -> {});
+                        node(hostiles, Seq.with(new SectorComplete(invaders)), () -> {});
                     });
                     node(FOSSectors.citadel, Seq.with(new SectorComplete(rwf)), () -> {
                         soontm();

@@ -5,6 +5,7 @@ import arc.graphics.g2d.*;
 import arc.math.*;
 import arc.math.geom.*;
 import arc.struct.Seq;
+import arc.util.Time;
 import fos.ai.*;
 import fos.ai.bugs.*;
 import fos.audio.FOSSounds;
@@ -1645,14 +1646,33 @@ public class FOSUnitTypes {
             engineSize = 0;
             itemOffsetY = -3f;
 
-            isEnemy = false;
-
             itemCapacity = 2;
             mineSpeed = 0.3f;
             mineTier = 2;
             mineRange = 4f;
             mineItems = Seq.with(zinc, copper, diamond);
+
             drawMineBeam = false;
+            mineSoundVolume = 0f;
+            drawBody = true;
+            drawCell = false;
+
+            parts.add(
+                new RegionPart("-wing-r"){{
+                    progress = growProgress = p -> Mathf.slope( (Time.time % 6f) / 6 );
+                    growX = -.3f; growY = -.1f;
+                    moveX = -.5f;
+                    outline = false;
+                    layer = Layer.flyingUnit - .1f;
+                }},
+                new RegionPart("-wing-l"){{
+                    progress = growProgress = p -> Mathf.slope( (Time.time % 6f) / 6 );
+                    growX = -.3f; growY = -.1f;
+                    moveX = .5f;
+                    outline = false;
+                    layer = Layer.flyingUnit - .1f;
+                }}
+            );
 
             controller = u -> new MinerBugAI();
             defaultCommand = UnitCommand.mineCommand;

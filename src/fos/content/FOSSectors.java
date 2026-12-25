@@ -1,6 +1,7 @@
 package fos.content;
 
 import fos.type.FOSSectorPreset;
+import mindustry.game.Team;
 import mindustry.type.SectorPreset;
 
 import static fos.content.FOSPlanets.lumoni;
@@ -8,7 +9,7 @@ import static fos.content.FOSPlanets.lumoni;
 public class FOSSectors {
     public static SectorPreset
     /* Serpulo */ siloTerminal,
-    /* Lumoni */ awakening, rwf, intruders, hostiles, citadel, zincMiningSite, conflict;
+    /* Lumoni */ awakening, rwf, invaders, hostiles, citadel, zincMiningSite, conflict;
 
     public static void load() {
 /*
@@ -24,6 +25,7 @@ public class FOSSectors {
             captureWave = 3;
 
             rules = r -> {
+                r.winWave = captureWave;
                 r.coreCapture = true;
             };
 
@@ -37,14 +39,24 @@ public class FOSSectors {
             captureWave = 11;
         }};
 
-        intruders = new SectorPreset("intruders", lumoni, 67){{
+        invaders = new SectorPreset("invaders", lumoni, 67){{
             difficulty = 5;
             captureWave = 31;
+
+            rules = r -> {
+                r.winWave = captureWave;
+                r.waveTeam = Team.sharded;
+            };
         }};
 
         hostiles = new SectorPreset("hostiles", lumoni, 68){{
             difficulty = 8;
             captureWave = 16;
+
+            rules = r -> {
+                r.winWave = captureWave;
+                r.waveTeam = Team.sharded;
+            };
         }};
 
         citadel = new SectorPreset("citadel", lumoni, 44){{
