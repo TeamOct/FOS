@@ -2288,7 +2288,7 @@ public class FOSBlocks {
             requirements(Category.effect, BuildVisibility.debugOnly, with(zinc, 1500));
         }};
         coreFortress = new DetectorCoreBlock("core-fortress"){{
-            health = 2800;
+            scaledHealth = 200; // 3200 total
             size = 4;
             unitCapModifier = 7;
             itemCapacity = 2500;
@@ -2298,7 +2298,7 @@ public class FOSBlocks {
             requirements(Category.effect, with(zinc, 2000, copper, 1250));
         }};
         coreCity = new DetectorCoreBlock("core-city"){{
-            health = 4600;
+            scaledHealth = 210; // 5250 total
             size = 5;
             unitCapModifier = 10;
             itemCapacity = 5000;
@@ -2313,7 +2313,7 @@ public class FOSBlocks {
             requirements(Category.effect, with(zinc, 2500, copper, 2000, diamond, 750, silicon, 2500, vanadium, 1500));
         }};
         coreMetropolis = new DetectorCoreBlock("core-metropolis"){{
-            health = 8000;
+            scaledHealth = 180; // 8820 total
             size = 7;
             unitCapModifier = 14;
             itemCapacity = 8000;
