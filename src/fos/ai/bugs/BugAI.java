@@ -65,7 +65,7 @@ public class BugAI extends AIController implements FOSPathfindAI {
             var f = bug.following();
             bug.invading(f instanceof Bugc bf && bf.invading());
 
-            moveTo(f, 12f + f.type.hitSize, 0, false, null);
+            moveTo(f, 24f + f.type.hitSize, 0, false, null);
             return;
         }
 

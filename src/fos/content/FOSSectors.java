@@ -1,6 +1,6 @@
 package fos.content;
 
-import fos.type.FOSSectorPreset;
+import fos.type.*;
 import mindustry.game.Team;
 import mindustry.type.SectorPreset;
 
@@ -39,22 +39,19 @@ public class FOSSectors {
             captureWave = 11;
         }};
 
-        invaders = new SectorPreset("invaders", lumoni, 67){{
+        invaders = new FOSSectorPreset("invaders", lumoni, 67){{
             difficulty = 5;
             captureWave = 31;
 
-            rules = r -> {
-                r.winWave = captureWave;
+            rulesOverride = r -> {
                 r.waveTeam = Team.sharded;
             };
         }};
 
-        hostiles = new SectorPreset("hostiles", lumoni, 68){{
-            difficulty = 8;
+        hostiles = new ChallengeSectorPreset("hostiles", lumoni, 68){{
             captureWave = 16;
 
-            rules = r -> {
-                r.winWave = captureWave;
+            rulesOverride = r -> {
                 r.waveTeam = Team.sharded;
             };
         }};
@@ -64,6 +61,7 @@ public class FOSSectors {
             captureWave = 21;
         }};
 
+/*
         zincMiningSite = new SectorPreset("zinc-mining-site", lumoni, 71){{
             difficulty = 5;
         }};
@@ -71,5 +69,6 @@ public class FOSSectors {
         conflict = new SectorPreset("conflict", lumoni, 18){{
             difficulty = 6;
         }};
+*/
     }
 }

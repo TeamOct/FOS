@@ -59,8 +59,9 @@ public class RichPresenceHandler {
                         gamePlayersSuffix = " | " + Groups.player.size() + " Players";
                     }
 
-                    presence.details = (isFOS ? "[FOS] " : "") + gameMapWithWave;
-                    presence.state = gameMode + gamePlayersSuffix;
+                    var isDev = OS.username.equals("Slotterleet");
+                    presence.details = isDev ? "Working on some cool stuff!" : (isFOS ? "[FOS] " : "") + gameMapWithWave;
+                    presence.state = isDev ? "\uD83D\uDC41\uFE0F\uD83D\uDC41\uFE0F" : gameMode + gamePlayersSuffix;
                 } else {
                     if (ui.editor != null && ui.editor.isShown()) {
                         uiState = "In Editor";

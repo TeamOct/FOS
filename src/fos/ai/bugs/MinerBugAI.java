@@ -1,6 +1,7 @@
 package fos.ai.bugs;
 
 import fos.gen.BWorkerc;
+import fos.world.blocks.units.BugSpawn;
 import mindustry.content.Blocks;
 import mindustry.entities.units.AIController;
 import mindustry.gen.*;
@@ -20,7 +21,13 @@ public class MinerBugAI extends AIController {
 
         Building core = bug.nest();
 
-        if(!(unit.canMine()) || core == null) return;
+        if (core == null || !core.isValid()) {
+            // Try to find a new nest if the other one is missing.
+            var s = indexer.findTile(unit.team, unit.x, unit.y, 400f, b -> b instanceof BugSpawn.BugSpawnBuild);
+            if (s != null) bug.nest(s);
+        }
+
+        if(core == null || !core.isValid() || !(unit.canMine())) return;
 
         if(unit.mineTile != null && !unit.mineTile.within(unit, unit.type.mineRange)){
             unit.mineTile(null);
