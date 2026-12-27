@@ -48,7 +48,7 @@ core.with {
                     "hidden": false,
                     "hideBrowser": true,
                     "dependencies": [ "multicrafter" ],
-                    "minGameVersion": prop("mindustryVersion") as String
+                    "minGameVersion": prop("mindustryVersion").replace("v", "") as String
             )
         }
 
