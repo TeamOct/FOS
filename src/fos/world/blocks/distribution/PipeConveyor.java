@@ -3,7 +3,9 @@ package fos.world.blocks.distribution;
 import arc.Core;
 import arc.graphics.g2d.*;
 import arc.math.geom.Geometry;
+import arc.util.Eachable;
 import fos.graphics.ConveyorSpritesPacker;
+import mindustry.entities.units.BuildPlan;
 import mindustry.gen.Unit;
 import mindustry.graphics.Layer;
 import mindustry.world.blocks.distribution.Conveyor;
@@ -33,6 +35,17 @@ public class PipeConveyor extends Conveyor {
         uiIcon = Core.atlas.find(name + "-ui");
 
         super.load();
+    }
+
+    @Override
+    public void drawPlanRegion(BuildPlan plan, Eachable<BuildPlan> list){
+        int[] bits = getTiling(plan, list);
+
+        if(bits == null) return;
+
+        TextureRegion region = regions[bits[0]][0], pipeRegion = pipeRegions[bits[0]];
+        Draw.rect(region, plan.drawx(), plan.drawy(), region.width * bits[1] * region.scl(), region.height * bits[2] * region.scl(), plan.rotation * 90);
+        Draw.rect(pipeRegion, plan.drawx(), plan.drawy(), region.width * bits[1] * region.scl(), region.height * bits[2] * region.scl(), plan.rotation * 90);
     }
 
     @SuppressWarnings("unused")

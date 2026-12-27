@@ -618,9 +618,10 @@ public class FOSBlocks {
                     ammoMultiplier = 2f;
                     buildingDamageMultiplier = 0.3f;
                 }},
-                diamond, new BasicBulletType(6f, 72){{
+                diamond, new BasicBulletType(10f, 72){{
                     width = 8f; height = 12f;
                     lifetime = 22f;
+                    rangeChange = 88f;
                     trailColor = frontColor = FOSPal.diamond;
                     backColor = FOSPal.diamondBack;
                     trailWidth = 1.5f;

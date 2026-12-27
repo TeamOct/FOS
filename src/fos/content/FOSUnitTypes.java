@@ -1235,6 +1235,8 @@ public class FOSUnitTypes {
             accel = 0.05f;
             drag = 0.03f;
 
+            targetFlags = new BlockFlag[]{BlockFlag.generator, BlockFlag.drill, BlockFlag.turret, null};
+
             engineOffset = 12f;
             engineSize = 4f;
             engineColor = Pal.reactorPurple2;

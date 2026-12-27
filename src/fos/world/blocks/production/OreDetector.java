@@ -58,6 +58,7 @@ public class OreDetector extends Block {
         clipSize = range * 2f;
         ambientSound = FOSSounds.radar;
         flags = EnumSet.of(BlockFlag.unitCargoUnloadPoint);
+        group = BlockGroup.projectors;
 
         config(Boolean.class, (r, b) -> ((OreDetectorBuild) r).showOres = b);
     }
