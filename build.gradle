@@ -8,10 +8,8 @@ allprojects.each {project ->
     project.repositories {
         mavenCentral()
         mavenLocal()
-        maven { url "https://raw.githubusercontent.com/Zelaux/MindustryRepo/master/repository" }
         maven { url "https://raw.githubusercontent.com/GglLfr/EntityAnnoMaven/main" }
         maven { url "https://www.jitpack.io" }
-        maven { url "https://maven.xpdustry.com/mindustry" }
         ivy {
             url = 'https://github.com/'
             patternLayout {artifact '/[organisation]/[module]/releases/download/[revision]/MultiCrafter.jar'}
@@ -49,7 +47,8 @@ core.with {
                     "main": "fos.core.FOSMod",
                     "hidden": false,
                     "hideBrowser": true,
-                    "dependencies": [ "multicrafter" ]
+                    "dependencies": [ "multicrafter" ],
+                    "minGameVersion": prop("mindustryVersion") as String
             )
         }
 
