@@ -3,11 +3,14 @@ package fos.world.blocks.power;
 import arc.Core;
 import arc.func.Boolf;
 import arc.graphics.g2d.*;
+import arc.math.Mathf;
 import arc.math.geom.*;
 import arc.struct.Seq;
 import arc.util.*;
 import fos.core.FOSVars;
+import mindustry.entities.bullet.LightningBulletType;
 import mindustry.entities.units.BuildPlan;
+import mindustry.game.Team;
 import mindustry.gen.Building;
 import mindustry.graphics.Layer;
 import mindustry.world.Block;
@@ -32,6 +35,13 @@ public class PowerWire extends PowerNode {
         configurable = false;
         swapDiagonalPlacement = false;
         group = BlockGroup.power;
+
+        destroyBulletSameTeam = false;
+        destroyBullet = new LightningBulletType(){{
+            damage = 100f;
+            lightningLength = 18;
+            lightningLengthRand = 4;
+        }};
 
         enableDrawStatus = false;
         drawCached = true;
@@ -187,11 +197,12 @@ public class PowerWire extends PowerNode {
             for (var p : Geometry.d4) {
                 var block = world.tile(tileX() + p.x, tileY() + p.y).block();
                 if (block != null && block.hasPower && !block.squareSprite) {
-                    Draw.z(Layer.blockUnder);
+                    Draw.z(Layer.blockUnder - 1f);
                     Draw.rect(p.x == 0 ? regions[5] : regions[10], x + p.x*4, y + p.y*4);
                 }
             }
 
+            Draw.z(Layer.blockUnder - .1f);
             Draw.rect(/* just in case this value somehow exceeds 15 */ curTile >= 16 ? regions[0] : regions[curTile], x, y);
         }
 
@@ -225,6 +236,16 @@ public class PowerWire extends PowerNode {
         @Override
         public void drawSelect() {
             //no
+        }
+
+        @Override
+        public void afterDestroyed() {
+            if (block.destroyBullet != null && power.graph.getPowerProduced() > 0) {
+                //I really do not like that the bullet will not destroy derelict
+                //but I can't do anything about it without using a random team
+                //which may or may not cause issues with servers and js
+                block.destroyBullet.create(this, block.destroyBulletSameTeam ? team : Team.derelict, x, y, Mathf.randomSeed(id(), 360f));
+            }
         }
     }
 }

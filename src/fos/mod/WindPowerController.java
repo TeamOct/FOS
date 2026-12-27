@@ -47,12 +47,14 @@ public class WindPowerController implements SaveFileReader.CustomChunk {
     public void updateTick() {
         if (FOSWeathers.wind.instance() == null) return;
 
-        if (totalEfficiency < 20) {
-            // restore wind power if there's <20 turbines at 100% efficiency (2,000%)
-            windPower = Mathf.clamp(windPower + 0.001f * (20-totalEfficiency));
-        } else if (totalEfficiency > 25) {
-            // ...or lower it if there's >25 turbines at 100% efficiency (2,500%)
-            windPower = Mathf.clamp(windPower - 0.001f * (totalEfficiency-25));
+        int min = 10, max = 12;
+
+        if (totalEfficiency < min) {
+            // restore wind power if there's <10 turbines at 100% efficiency (1,000%)
+            windPower = Mathf.clamp(windPower + 0.001f * (min-totalEfficiency));
+        } else if (totalEfficiency > max) {
+            // ...or lower it if there's >12 turbines at 100% efficiency (1,200%)
+            windPower = Mathf.clamp(windPower - 0.001f * (totalEfficiency-max));
         }
 
         // I'm forced to update opacity every tick cuz otherwise it'll return back to 1

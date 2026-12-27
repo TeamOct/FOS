@@ -1810,13 +1810,40 @@ public class FOSBlocks {
         windTurbine = new WindTurbine("wind-turbine"){{
             health = 480;
             size = 2;
-            powerProduction = 0.8f;
-            requirements(Category.power, with(zinc, 40));
-            researchCost = with(zinc, 80);
+            powerProduction = 1.6f;
+            requirements(Category.power, with(zinc, 125, copper, 75));
+            researchCost = with(zinc, 125, copper, 75);
+
             squareSprite = false;
+            clipSize += 56f;
+            customShadow = false; // shadows will be drawn through drawers - they need to be above other blocks
             drawer = new DrawMulti(
                 new DrawDefault(),
-                new DrawRegion("-rotator", 4f, true)
+
+                new DrawRegion("-shadow"){{
+                    layer = Layer.blockOver;
+                    color = BlockRenderer.shadowColor;
+                    drawPlan = false;
+                }},
+                new DrawRegion("-rotator-shadow", 4f){{
+                    x -= 24; y -= 24;
+                    layer = Layer.blockOver;
+                    color = BlockRenderer.shadowColor;
+                    drawPlan = false;
+                }},
+                new DrawRegion("-top-shadow"){{
+                    x -= 24; y -= 24;
+                    layer = Layer.blockOver;
+                    color = BlockRenderer.shadowColor;
+                    drawPlan = false;
+                }},
+
+                new DrawRegion("-rotator", 4f, true){{
+                    layer = Layer.flyingUnitLow - 1f;
+                }},
+                new DrawRegion("-top"){{
+                    layer = Layer.flyingUnitLow - 0.9f;
+                }}
             );
         }};
         steamTurbine = new ConsumeGenerator("steam-turbine"){
