@@ -48,13 +48,10 @@ public class LumoniTechTree {
 
             // POWER. TODO
             node(windTurbine, () -> {
-                node(zincWire, () -> {
-                    node(zincWirePole);
-                    node(copperWire, () -> {
-                        node(copperWirePole);
-                        node(brassWire, () -> {
-                            node(brassWirePole);
-                        });
+                node(copperWire, () -> {
+                    node(copperWirePole);
+                    node(brassWire, () -> {
+                        node(brassWirePole);
                     });
                 });
                 node(copperBattery, () ->

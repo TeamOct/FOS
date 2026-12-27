@@ -79,7 +79,7 @@ public class FOSBlocks {
     copperPipe, brassPipe, fluidJunction, fluidBridge, pneumaticPump, pumpjack, fluidRouter, fluidContainer, fluidTank,
 
     // POWER
-    zincWire, copperWire, brassWire, zincWirePole, copperWirePole, brassWirePole, windTurbine, steamTurbine, heatGenerator, solarPanelMedium,
+    copperWire, brassWire, copperWirePole, brassWirePole, windTurbine, steamTurbine, heatGenerator, solarPanelMedium,
     copperBattery, brassBattery,
 
     // DEFENSE
@@ -1752,13 +1752,6 @@ public class FOSBlocks {
         }};
         //endregion
         //region power
-        zincWire = new PowerWire("tin-wire"){{
-            health = 3;
-            consumesPower = true;
-            consumePower(2f / 60f);
-            requirements(Category.power, with(zinc, 1));
-            researchCost = with(zinc, 10);
-        }};
         copperWire = new PowerWire("copper-wire"){{
             health = 5;
             consumesPower = true;
@@ -1772,17 +1765,6 @@ public class FOSBlocks {
             //does not consume any power
             requirements(Category.power, with(brass, 1));
             researchCost = with(brass, 30);
-        }};
-        zincWirePole = new PowerWireNode("tin-wire-pole"){{
-            health = 30;
-            consumesPower = true;
-            consumePower(10f / 60f);
-            range = 4;
-            fogRadius = 1;
-            squareSprite = false;
-            requirements(Category.power, with(zinc, 5));
-
-            ((PowerWire) zincWire).bridgeReplacement = this;
         }};
         copperWirePole = new PowerWireNode("copper-wire-pole"){{
             health = 50;
