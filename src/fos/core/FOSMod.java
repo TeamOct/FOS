@@ -35,6 +35,7 @@ import static mindustry.Vars.*;
 
 public class FOSMod extends Mod {
     // for access from in-game console
+    @SuppressWarnings("InstantiationOfUtilityClass")
     public FOSVars vars = new FOSVars();
 
     public FOSMod() {
@@ -178,9 +179,6 @@ public class FOSMod extends Mod {
                 return GestureListener.super.touchDown(x, y, pointer, button);
             }
         }));
-
-        // configure camera for correct orbit stations render
-        renderer.planets.cam.near = Math.min(renderer.planets.cam.near, FOSPlanets.orbitStationMinZoom * 0.5f);
 
         Events.fire(new FOSEventTypes.RealisticToggleEvent());
     }

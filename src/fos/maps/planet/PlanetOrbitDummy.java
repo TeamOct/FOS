@@ -1,11 +1,13 @@
 package fos.maps.planet;
 
 import arc.graphics.Color;
+import arc.graphics.g3d.Camera3D;
 import arc.math.geom.Mat3D;
 import arc.math.geom.Quat;
+import arc.math.geom.Ray;
 import arc.math.geom.Vec3;
+import arc.struct.Seq;
 import arc.util.Log;
-import fos.content.FOSPlanets;
 import fos.graphics.g3d.FOSMeshBuilder;
 import mindustry.graphics.Shaders;
 import mindustry.graphics.g3d.*;
@@ -23,7 +25,7 @@ public class PlanetOrbitDummy extends Planet {
         updateLighting = false;
         camRadius = parent.camRadius * 1.5f;
         minZoom = parent.minZoom * 1.1f;
-        maxZoom = parent.maxZoom * 1.5f;
+        maxZoom = parent.maxZoom * 2.5f;
         orbitRadius = 0;
         drawOrbit = false;
         alwaysUnlocked = true;
@@ -31,14 +33,19 @@ public class PlanetOrbitDummy extends Planet {
         clipRadius = 2f;
         defaultEnv = Env.space;
         icon = "commandRally";
-        generator = new SpaceStationGenerator(256); // TODO
+        generator = new SpaceStationGenerator(256);
+        radius = parent.radius * 1.2f;
 
-        sectors.add(new OrbitStation(this, PlanetGrid.Ptile.empty){{
+        grid = PlanetGrid.create(0);
+
+        sectors.add(new OrbitStation(this, new PlanetGrid.Ptile(1, 0)){{
             localPosition.set(1, 1, 1);
+            setName("dihh");
         }});
 
-        sectors.add(new OrbitStation(this, PlanetGrid.Ptile.empty){{
+        sectors.add(new OrbitStation(this, new PlanetGrid.Ptile(2, 0)){{
             localPosition.set(-1, -1, -1);
+            setName("pensil");
         }});
 
         meshLoader = () -> {
@@ -67,18 +74,52 @@ public class PlanetOrbitDummy extends Planet {
         return in;
     }
 
+    public Seq<OrbitStation> stations() {
+        //noinspection unchecked
+        return (Seq<OrbitStation>) (Object) sectors;
+    }
+
+    @Override
+    public Vec3 project(Sector sector, Camera3D cam, Vec3 out) {
+        return cam.project(out.set(sector.tile.v));
+    }
+
+    @Override
+    public Sector getSector(Ray ray, float radius) {
+        var out = stations().first();
+        var outMin = out.intersectRaySphere(ray, radius);
+
+        for (int i = 1; i < stations().size; i++) {
+            var station = stations().get(i);
+            var v = station.intersectRaySphere(ray, radius);
+
+            if (outMin > v) {
+                outMin = v;
+                out = station;
+            }
+        }
+
+        return outMin == Float.MAX_VALUE ? null : out;
+    }
+
     public static class OrbitStation extends Sector {
         public GenericMesh mesh;
-        public Vec3 localPosition = new Vec3(1, 1, 1);
+        public Vec3 localPosition = new Vec3(0, 0, 0);
         public Quat localRotation = new Quat();
         public Mat3D transform = new Mat3D();
 
+        protected static Vec3 draw$translation = new Vec3();
+        protected static Quat draw$rotation = new Quat();
+
         public void draw(PlanetParams params, Mat3D projection, Vec3 translation, Quat rotation) {
-            translation.add(localPosition);
+            draw$translation.set(translation).add(localPosition);
+            draw$rotation.set(rotation).mul(localRotation);
 
-            transform.set(rotation).setTranslation(translation);
-
+            transform.set(draw$rotation).setTranslation(draw$translation);
             mesh.render(params, projection, transform);
+
+            // we update tile pos there for now
+            tile.v.set(draw$translation);
         }
 
         public OrbitStation(Planet planet, PlanetGrid.Ptile tile) {
@@ -95,6 +136,30 @@ public class PlanetOrbitDummy extends Planet {
                     Shaders.planet.ambientColor.set(planet.solarSystem.lightColor);
                 }
             };
+        }
+
+        @Override
+        public boolean isShielded() {
+            return false;
+        }
+
+        @Override
+        public boolean hasBase() {
+            return true;
+        }
+
+        public float intersectRaySphere(Ray ray, float radius){
+            var dx = tile.v.x - ray.origin.x;
+            var dy = tile.v.y - ray.origin.y;
+            var dz = tile.v.z - ray.origin.z;
+
+            var t = dx * ray.direction.x + dy * ray.direction.y + dz * ray.direction.z;
+            var r2 = radius * radius;
+            var d2 = dx * dx + dy * dy + dz * dz;
+
+            if(t < 0f && d2 > r2) return Float.MAX_VALUE;
+
+            return (d2 - t * t);
         }
     }
 }

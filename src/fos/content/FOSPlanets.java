@@ -29,8 +29,6 @@ import static mindustry.type.Weather.WeatherEntry;
 import static mindustry.ui.dialogs.PlanetDialog.debugSelect;
 
 public class FOSPlanets {
-    public static final float orbitStationMinZoom = 0.02f;
-    public static final float orbitStationMaxZoom = 0.05f;
     public static Planet
         /* star */ caldemolt,
         /* planets */ lumoni,
