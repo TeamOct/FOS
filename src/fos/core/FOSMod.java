@@ -179,6 +179,9 @@ public class FOSMod extends Mod {
             }
         }));
 
+        // configure camera for correct orbit stations render
+        renderer.planets.cam.near = Math.min(renderer.planets.cam.near, FOSPlanets.orbitStationMinZoom * 0.5f);
+
         Events.fire(new FOSEventTypes.RealisticToggleEvent());
     }
 

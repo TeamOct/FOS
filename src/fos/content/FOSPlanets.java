@@ -28,12 +28,12 @@ import static mindustry.type.Weather.WeatherEntry;
 import static mindustry.ui.dialogs.PlanetDialog.debugSelect;
 
 public class FOSPlanets {
+    public static final float orbitStationMinZoom = 0.02f;
+    public static final float orbitStationMaxZoom = 0.05f;
     public static Planet
         /* star */ caldemolt,
         /* planets */ lumoni,
-        /* asteroids */ uxerd,
-
-        /* test */ stationTest;
+        /* asteroids */ uxerd;
 
         /** Custom renderer options for Lumoni */
         public static PlanetRenderer.PlanetInterfaceRenderer lumoniRender;
@@ -164,7 +164,7 @@ public class FOSPlanets {
                 defaultEnv = Env.terrestrial | Env.oxygen | Env.groundWater;
                 minZoom = 0.8f;
                 camRadius += 0.4f;
-                orbitSpacing = 1f;
+                orbitSpacing = 6f;
                 allowLaunchLoadout = true;
                 accessible = true;
                 alwaysUnlocked = true;
@@ -223,36 +223,13 @@ public class FOSPlanets {
             }
         };
 
-        stationTest = new Planet("station-test", lumoni, 0.1f){{
-            visible = true;
-            accessible = true;
-            sectors.add(new Sector(this, PlanetGrid.Ptile.empty));
-            generator = new SpaceStationGenerator(500);
+        loadOrbitPlanets();
+    }
 
-            defaultCore = coreFortress;
-            hasAtmosphere = false;
-            defaultEnv = Env.space;
-            solarSystem = caldemolt;
-            icon = "planeOutline";
-            updateLighting = false;
-
-            camRadius = 0.68f * 1.3f;
-            minZoom = 0.5f;
-            meshLoader = () -> new NoiseMesh(this, 69, 2, Color.gray, 0.1f, 1, 1f, 1f, 1f);
-
-            ruleSetter = r -> {
-                r.defaultTeam = FOSTeams.corru;
-                r.waves = false;
-                r.solarMultiplier = 2f;
-                r.loadout = ItemStack.list();
-
-                r.planetBackground = new PlanetParams(){{
-                    planet = parent;
-                    zoom = 0.6f;
-                    camPos = stationTest.position.cpy().sub(lumoni.position);
-                }};
-            };
-        }};
+    public static void loadOrbitPlanets() {
+        new Seq<Planet>(Planet.class).addAll(lumoni).each(planet -> {
+            new PlanetOrbitDummy(planet.name + "-orbit", planet);
+        });
     }
 
     static class RenderOptions implements PlanetRenderer.PlanetInterfaceRenderer {
