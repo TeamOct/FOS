@@ -66,6 +66,8 @@ public class FOSVars {
     /** Names of outlined sprites. Internal. */
     public static final ObjectSet<String> outlined = new ObjectSet<>();
 
+    public static Seq<String> spaceStations = new Seq<>(new String[]{"Dev Disaster", "Спутник-228", "sueno sucks"});
+
     public static boolean mapStarted() {
         return state.rules.sector != null && state.rules.sector == FOSSectors.awakening.sector ?
             state.tick >= 160 :

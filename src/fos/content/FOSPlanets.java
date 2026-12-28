@@ -33,7 +33,9 @@ public class FOSPlanets {
     public static Planet
         /* star */ caldemolt,
         /* planets */ lumoni,
-        /* asteroids */ uxerd;
+        /* asteroids */ uxerd,
+
+        /* test */ stationTest;
 
         /** Custom renderer options for Lumoni */
         public static PlanetRenderer.PlanetInterfaceRenderer lumoniRender;
@@ -164,7 +166,7 @@ public class FOSPlanets {
                 defaultEnv = Env.terrestrial | Env.oxygen | Env.groundWater;
                 minZoom = 0.8f;
                 camRadius += 0.4f;
-                orbitSpacing = 6f;
+                orbitSpacing = 1f;
                 allowLaunchLoadout = true;
                 accessible = true;
                 alwaysUnlocked = true;
@@ -223,8 +225,23 @@ public class FOSPlanets {
             }
         };
 
+        stationTest = new SpaceStation("station-test", lumoni, 0.1f){{
+            localizedName = "Test Station";
+        }};
+
+        // attempt at dynamic space stations creation
+        // TODO: Core.settings.get/putJson() is the potential candidate?
+        for (var str : FOSVars.spaceStations) {
+            var internal = str.trim().toLowerCase().replace(" ", "-");
+            new SpaceStation(internal, lumoni, 0.1f){{
+                localizedName = str;
+            }};
+        }
+
         loadOrbitPlanets();
     }
+
+
 
     public static void loadOrbitPlanets() {
         new Seq<Planet>(Planet.class).addAll(lumoni).each(planet -> {
