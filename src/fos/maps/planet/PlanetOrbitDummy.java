@@ -74,7 +74,6 @@ public class PlanetOrbitDummy extends Planet {
         public Mat3D transform = new Mat3D();
 
         public void draw(PlanetParams params, Mat3D projection, Vec3 translation, Quat rotation) {
-            Log.info(localPosition);
             translation.add(localPosition);
 
             transform.set(rotation).setTranslation(translation);

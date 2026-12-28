@@ -11,6 +11,7 @@ import fos.core.FOSVars;
 import fos.graphics.FOSPal;
 import fos.maps.planet.*;
 import fos.type.FOSSectorPreset;
+import fos.type.SpaceStation;
 import mindustry.Vars;
 import mindustry.game.*;
 import mindustry.graphics.Shaders;
@@ -240,8 +241,6 @@ public class FOSPlanets {
 
         loadOrbitPlanets();
     }
-
-
 
     public static void loadOrbitPlanets() {
         new Seq<Planet>(Planet.class).addAll(lumoni).each(planet -> {
