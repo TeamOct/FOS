@@ -30,6 +30,9 @@ public class RichPresenceHandler {
             DiscordRPC.connect(appId);
 
             send();
+        } catch (DiscordRPC.NoDiscordClientException e) {
+            Log.err("[FOS] Modded rich presence failed to initialize - no discord client.");
+            return;
         } catch (Exception e) {
             Log.err("[FOS] Modded rich presence failed to initialize!", e);
             return;

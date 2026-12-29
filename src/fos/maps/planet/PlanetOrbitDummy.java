@@ -35,15 +35,15 @@ public class PlanetOrbitDummy extends Planet {
         icon = "commandRally";
         generator = new SpaceStationGenerator(256);
         radius = parent.radius * 1.2f;
-
+        startSector = 0;
         grid = PlanetGrid.create(0);
 
-        sectors.add(new OrbitStation(this, new PlanetGrid.Ptile(1, 0)){{
+        sectors.add(new OrbitStation(this, new PlanetGrid.Ptile(0, 0)){{
             localPosition.set(1, 1, 1);
             setName("dihh");
         }});
 
-        sectors.add(new OrbitStation(this, new PlanetGrid.Ptile(2, 0)){{
+        sectors.add(new OrbitStation(this, new PlanetGrid.Ptile(1, 0)){{
             localPosition.set(-1, -1, -1);
             setName("pensil");
         }});
@@ -111,6 +111,10 @@ public class PlanetOrbitDummy extends Planet {
         protected static Vec3 draw$translation = new Vec3();
         protected static Quat draw$rotation = new Quat();
 
+        public OrbitStation(Planet planet, PlanetGrid.Ptile tile) {
+            super(planet, tile);
+        }
+
         public void draw(PlanetParams params, Mat3D projection, Vec3 translation, Quat rotation) {
             draw$translation.set(translation).add(localPosition);
             draw$rotation.set(rotation).mul(localRotation);
@@ -120,10 +124,6 @@ public class PlanetOrbitDummy extends Planet {
 
             // we update tile pos there for now
             tile.v.set(draw$translation);
-        }
-
-        public OrbitStation(Planet planet, PlanetGrid.Ptile tile) {
-            super(planet, tile);
         }
 
         public void rebuildMesh() {
@@ -145,7 +145,7 @@ public class PlanetOrbitDummy extends Planet {
 
         @Override
         public boolean hasBase() {
-            return true;
+            return save != null;
         }
 
         public float intersectRaySphere(Ray ray, float radius){
@@ -156,10 +156,14 @@ public class PlanetOrbitDummy extends Planet {
             var t = dx * ray.direction.x + dy * ray.direction.y + dz * ray.direction.z;
             var r2 = radius * radius;
             var d2 = dx * dx + dy * dy + dz * dz;
+            if (t < 0f && d2 > r2) return Float.MAX_VALUE;
 
-            if(t < 0f && d2 > r2) return Float.MAX_VALUE;
+            var h2 = d2 - t * t;
+            if (h2 > r2) return Float.MAX_VALUE;
 
-            return (d2 - t * t);
+            var thc = (float) Math.sqrt(r2 - h2);
+            var dist = (d2 > r2) ? (t - thc) : (t + thc);
+            return dist >= 0f ? dist : Float.MAX_VALUE;
         }
     }
 }
