@@ -244,12 +244,7 @@ public class FOSPlanets {
 
     public static void loadOrbitPlanets() {
         new Seq<Planet>(Planet.class).addAll(lumoni).each(planet -> {
-            new PlanetOrbitDummy(planet.name + "-orbit", planet){{
-/*
-                initStationSector(this);
-                sectors.get(0).setName("pensil");
-*/
-            }};
+            new PlanetOrbitDummy(planet.name + "-orbit", planet);
         });
     }
 

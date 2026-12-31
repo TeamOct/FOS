@@ -8,9 +8,14 @@ import arc.math.geom.Ray;
 import arc.math.geom.Vec3;
 import arc.struct.Seq;
 import arc.util.Log;
+import arc.util.serialization.Json;
+import arc.util.serialization.JsonValue;
 import fos.graphics.g3d.FOSMeshBuilder;
+import mindustry.Vars;
+import mindustry.ctype.ContentType;
 import mindustry.graphics.Shaders;
 import mindustry.graphics.g3d.*;
+import mindustry.io.JsonIO;
 import mindustry.type.Planet;
 import mindustry.type.Sector;
 import mindustry.world.meta.Env;
@@ -103,6 +108,22 @@ public class PlanetOrbitDummy extends Planet {
     }
 
     public static class OrbitStation extends Sector {
+        static {
+            JsonIO.json.setSerializer(OrbitStation.class, new Json.Serializer<>() {
+                @Override
+                public void write(Json json, OrbitStation object, Class knownType) {
+                    json.writeValue(object.planet.name + "-" + object.id);
+                }
+
+                @Override
+                public OrbitStation read(Json json, JsonValue jsonData, Class type) {
+                    String name = jsonData.asString();
+                    int idx = name.lastIndexOf('-');
+                    return (OrbitStation) Vars.content.<Planet>getByName(ContentType.planet, name.substring(0, idx)).sectors.get(Integer.parseInt(name.substring(idx + 1)));
+                }
+            });
+        }
+
         public GenericMesh mesh;
         public Vec3 localPosition = new Vec3(0, 0, 0);
         public Quat localRotation = new Quat();
