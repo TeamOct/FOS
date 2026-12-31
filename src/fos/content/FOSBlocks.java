@@ -2470,9 +2470,11 @@ public class FOSBlocks {
         }};
 
         metalFoorOrbitFloorPlacer = new OrbitFloorPlacer("metal-floor-orbit-floor-placer", (Floor) Blocks.metalFloor){{
+            health = 40;
+            size = 1;
+            destructible = true;
             requirements(Category.effect, ItemStack.with(copper, 1));
             alwaysUnlocked = true;
-            buildVisibility = BuildVisibility.shown;
         }};
     }
 }

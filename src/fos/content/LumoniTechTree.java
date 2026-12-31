@@ -338,6 +338,9 @@ public class LumoniTechTree {
                     });
                 });
             });
+
+            // SPACE
+            node(metalFoorOrbitFloorPlacer);
         });
     }
     

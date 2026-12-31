@@ -1,9 +1,8 @@
 package fos.type;
 
 import arc.Events;
-import arc.util.Reflect;
-import fos.content.FOSTeams;
-import fos.maps.planet.SpaceStationGenerator;
+import fos.content.*;
+import fos.maps.planet.*;
 import mindustry.Vars;
 import mindustry.game.EventType;
 import mindustry.graphics.g3d.*;
@@ -18,64 +17,12 @@ public class SpaceStation extends Planet {
         super(name, parent, radius);
         visible = true;
         accessible = true;
-/*
-        sectors.add(
-            new Sector(this, PlanetGrid.Ptile.empty){
-                public GenericMesh mesh;
-                public Vec3 localPosition = new Vec3(0, 0, 0);
-                public Quat localRotation = new Quat();
-                public Mat3D transform = new Mat3D();
-
-                protected static Vec3 draw$translation = new Vec3();
-                protected static Quat draw$rotation = new Quat();
-
-                public void draw(PlanetParams params, Mat3D projection, Vec3 translation, Quat rotation) {
-                    draw$translation.set(translation).add(localPosition);
-                    draw$rotation.set(rotation).mul(localRotation);
-
-                    transform.set(draw$rotation).setTranslation(draw$translation);
-                    mesh.render(params, projection, transform);
-
-                    // we update tile pos there for now
-                    tile.v.set(draw$translation);
-                }
-
-                public void rebuildMesh() {
-                    mesh = new PlanetMesh(planet, FOSMeshBuilder.buildCube(0.2f, Color.crimson), Shaders.planet) {
-                        @Override
-                        public void preRender(PlanetParams params){
-                            Shaders.planet.planet = planet;
-                            Shaders.planet.emissive = planet.generator != null && planet.generator.isEmissive();
-                            Shaders.planet.lightDir.set(planet.solarSystem.position).sub(planet.position).rotate(Vec3.Y, planet.getRotation()).nor();
-                            Shaders.planet.ambientColor.set(planet.solarSystem.lightColor);
-                        }
-                    };
-                }
-
-                public float intersectRaySphere(Ray ray, float radius){
-                    var dx = tile.v.x - ray.origin.x;
-                    var dy = tile.v.y - ray.origin.y;
-                    var dz = tile.v.z - ray.origin.z;
-
-                    var t = dx * ray.direction.x + dy * ray.direction.y + dz * ray.direction.z;
-                    var r2 = radius * radius;
-                    var d2 = dx * dx + dy * dy + dz * dz;
-                    if (t < 0f && d2 > r2) return Float.MAX_VALUE;
-
-                    var h2 = d2 - t * t;
-                    if (h2 > r2) return Float.MAX_VALUE;
-
-                    var thc = (float) Math.sqrt(r2 - h2);
-                    var dist = (d2 > r2) ? (t - thc) : (t + thc);
-                    return dist >= 0f ? dist : Float.MAX_VALUE;
-                }
-                {
-                    localPosition.set(-1, 1, 1);
-                }
-            }
-        );
-*/
+        sectors.add(new PlanetOrbitDummy.OrbitStation(this, PlanetGrid.Ptile.empty));
         generator = new SpaceStationGenerator(500);
+        Events.on(EventType.ContentInitEvent.class, e -> {
+            techTree = parent.techTree;
+            techTree.addPlanet(this);
+        });
 
         defaultCore = coreFortress;
         hasAtmosphere = false;
@@ -87,6 +34,7 @@ public class SpaceStation extends Planet {
         drawOrbit = false;
         orbitRadius = 2f;
         if (parent != null) parent.updateGroup.add(this);
+        statParent = parent;
 
         camRadius = 0.68f * 1.3f;
         minZoom = 0.5f;
@@ -94,7 +42,7 @@ public class SpaceStation extends Planet {
         // empty mesh for the planet - all the visuals should be rendered per-sector
         meshLoader = () -> {
             for (Sector s : sectors)
-                Reflect.invoke(s, "rebuildMesh");
+                if (s instanceof PlanetOrbitDummy.OrbitStation os) os.rebuildMesh();
 
             return new MultiMesh();
         };
