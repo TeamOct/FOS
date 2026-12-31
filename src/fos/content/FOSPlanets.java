@@ -9,6 +9,7 @@ import arc.struct.Seq;
 import arc.util.*;
 import fos.core.FOSVars;
 import fos.graphics.FOSPal;
+import fos.graphics.g3d.FOSMeshBuilder;
 import fos.maps.planet.*;
 import fos.type.FOSSectorPreset;
 import fos.type.SpaceStation;
@@ -234,6 +235,7 @@ public class FOSPlanets {
             var internal = str.trim().toLowerCase().replace(" ", "-");
             new SpaceStation(internal, lumoni, 0.1f){{
                 localizedName = str;
+                initStationSector(this);
             }};
         }
 
@@ -242,8 +244,71 @@ public class FOSPlanets {
 
     public static void loadOrbitPlanets() {
         new Seq<Planet>(Planet.class).addAll(lumoni).each(planet -> {
-            new PlanetOrbitDummy(planet.name + "-orbit", planet);
+            new PlanetOrbitDummy(planet.name + "-orbit", planet){{
+/*
+                initStationSector(this);
+                sectors.get(0).setName("pensil");
+*/
+            }};
         });
+    }
+
+    public static void initStationSector(Planet planet) {
+        planet.sectors.add(
+            new Sector(planet, PlanetGrid.Ptile.empty){
+                public GenericMesh mesh;
+                public Vec3 localPosition = new Vec3(0, 0, 0);
+                public Quat localRotation = new Quat();
+                public Mat3D transform = new Mat3D();
+
+                protected static Vec3 draw$translation = new Vec3();
+                protected static Quat draw$rotation = new Quat();
+
+                public void draw(PlanetParams params, Mat3D projection, Vec3 translation, Quat rotation) {
+                    draw$translation.set(translation).add(localPosition);
+                    draw$rotation.set(rotation).mul(localRotation);
+
+                    transform.set(draw$rotation).setTranslation(draw$translation);
+                    mesh.render(params, projection, transform);
+
+                    // we update tile pos there for now
+                    tile.v.set(draw$translation);
+                }
+
+                public void rebuildMesh() {
+                    mesh = new PlanetMesh(planet, FOSMeshBuilder.buildCube(0.2f, Color.crimson), Shaders.planet) {
+                        @Override
+                        public void preRender(PlanetParams params){
+                            Shaders.planet.planet = planet;
+                            Shaders.planet.emissive = planet.generator != null && planet.generator.isEmissive();
+                            Shaders.planet.lightDir.set(planet.solarSystem.position).sub(planet.position).rotate(Vec3.Y, planet.getRotation()).nor();
+                            Shaders.planet.ambientColor.set(planet.solarSystem.lightColor);
+                        }
+                    };
+                }
+
+                public float intersectRaySphere(Ray ray, float radius){
+                    var dx = tile.v.x - ray.origin.x;
+                    var dy = tile.v.y - ray.origin.y;
+                    var dz = tile.v.z - ray.origin.z;
+
+                    var t = dx * ray.direction.x + dy * ray.direction.y + dz * ray.direction.z;
+                    var r2 = radius * radius;
+                    var d2 = dx * dx + dy * dy + dz * dz;
+                    if (t < 0f && d2 > r2) return Float.MAX_VALUE;
+
+                    var h2 = d2 - t * t;
+                    if (h2 > r2) return Float.MAX_VALUE;
+
+                    var thc = (float) Math.sqrt(r2 - h2);
+                    var dist = (d2 > r2) ? (t - thc) : (t + thc);
+                    return dist >= 0f ? dist : Float.MAX_VALUE;
+                }
+                {
+                    localPosition.set(-1, 1, 1);
+                }
+            }
+        );
     }
 
     static class RenderOptions implements PlanetRenderer.PlanetInterfaceRenderer {
