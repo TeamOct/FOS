@@ -4,6 +4,7 @@ import arc.util.Log;
 import fos.content.FOSBlocks;
 import mindustry.Vars;
 import mindustry.content.Blocks;
+import mindustry.game.Team;
 import mindustry.gen.Unit;
 import mindustry.type.ItemStack;
 import mindustry.world.*;
@@ -23,6 +24,11 @@ public class OrbitFloorPlacer extends Block {
         destructible = true;
 
         envRequired = envEnabled = Env.space;
+    }
+
+    @Override
+    public boolean canPlaceOn(Tile tile, Team team, int rotation) {
+        return floor == Blocks.empty || tile.floor() == Blocks.empty;
     }
 
     @Override
