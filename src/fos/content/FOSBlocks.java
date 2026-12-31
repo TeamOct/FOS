@@ -19,6 +19,7 @@ import fos.world.blocks.defense.*;
 import fos.world.blocks.distribution.*;
 import fos.world.blocks.environment.*;
 import fos.world.blocks.logic.ItemDisplay;
+import fos.world.blocks.orbit.OrbitFloorPlacer;
 import fos.world.blocks.power.*;
 import fos.world.blocks.production.*;
 import fos.world.blocks.special.*;
@@ -118,7 +119,10 @@ public class FOSBlocks {
     itemDisplay, lantern,
 
     // NON-PLAYER STUFF
-    soontm, citadelSpawner;
+    soontm, citadelSpawner,
+
+    // ORBIT BLOCKS
+    metalFoorOrbitFloorPlacer;
 
 
     public static void load() {
@@ -2463,6 +2467,12 @@ public class FOSBlocks {
                     x = 8; y = -10;
                 }}
             );
+        }};
+
+        metalFoorOrbitFloorPlacer = new OrbitFloorPlacer("metal-floor-orbit-floor-placer", (Floor) Blocks.metalFloor){{
+            requirements(Category.effect, ItemStack.with(copper, 1));
+            alwaysUnlocked = true;
+            buildVisibility = BuildVisibility.shown;
         }};
     }
 }
