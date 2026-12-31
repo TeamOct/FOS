@@ -122,7 +122,7 @@ public class FOSBlocks {
     soontm, citadelSpawner,
 
     // ORBIT BLOCKS
-    metalFoorOrbitFloorPlacer;
+    metalFoorOrbitFloorPlacer, orbitalPlatformDeconstructor;
 
 
     public static void load() {
@@ -2469,11 +2469,15 @@ public class FOSBlocks {
             );
         }};
 
-        metalFoorOrbitFloorPlacer = new OrbitFloorPlacer("metal-floor-orbit-floor-placer", (Floor) Blocks.metalFloor){{
-            health = 40;
-            size = 1;
-            destructible = true;
-            requirements(Category.effect, ItemStack.with(copper, 1));
+        metalFoorOrbitFloorPlacer = new OrbitFloorPlacer("metal-floor-orbit-floor-placer", Blocks.metalFloor){{
+            requirements(Category.effect, with(copper, 1));
+            alwaysUnlocked = true;
+        }};
+
+        orbitalPlatformDeconstructor = new OrbitFloorPlacer("orbit-floor-deconstructor", Blocks.empty){{
+            requirements(Category.effect, with());
+            ignoreBuildDarkness = false; // Must be used on existing floors, obviously
+            buildTime = 0.5f;
             alwaysUnlocked = true;
         }};
     }

@@ -340,7 +340,9 @@ public class LumoniTechTree {
             });
 
             // SPACE
-            node(metalFoorOrbitFloorPlacer);
+            node(metalFoorOrbitFloorPlacer, () -> {
+                node(orbitalPlatformDeconstructor);
+            });
         });
     }
     
